@@ -1,0 +1,109 @@
+{
+  "live_route": "/registry (a table with file columns, e.g. RNASeq Outputs 2)",
+  "replica_route": "/bb-preview/console/registry/",
+  "width": 1280,
+  "height": 800,
+  "live_root": "#app",
+  "replica_root": ".lc",
+  "checks": [
+    {
+      "key": "nav",
+      "live": "div:has(> #login-container)",
+      "replica": "[data-v=nav]"
+    },
+    {
+      "key": "nav-avatar",
+      "live": "#login-container [class*='_interactive']",
+      "replica": "[data-v=nav-avatar]",
+      "ignore": [
+        "color",
+        "background-color"
+      ]
+    },
+    {
+      "key": "nav-registry",
+      "live": "a#catalog",
+      "replica": "[data-v=nav-registry]"
+    },
+    {
+      "key": "nav-help",
+      "live": "[data-label='Get Help']",
+      "replica": "[data-v=nav-help]"
+    },
+    {
+      "key": "page-header",
+      "live": "div:has(> [class*='_topbar'])",
+      "replica": "[data-v=page-header]"
+    },
+    {
+      "key": "page-title",
+      "live": "[class*='_title-container'] > [class*='_title']",
+      "replica": "[data-v=page-title]"
+    },
+    {
+      "key": "tree-project",
+      "live": "[class*='projectsList'] [class*='_tree-item'][class*='_md']",
+      "replica": "[data-v=tree-project]"
+    },
+    {
+      "key": "tree-table",
+      "live": "[class*='projectsList'] [class*='_tree-item'][class*='_selected']",
+      "replica": "[data-v=tree-table]"
+    },
+    {
+      "key": "table-title-icon",
+      "live": "[class*='tableTitleContainer'] > svg",
+      "replica": "[data-v=table-title] > svg"
+    },
+    {
+      "key": "filter-bean",
+      "live": "[class*='addFilterButton']",
+      "replica": "[class*='addFilterButton']"
+    },
+    {
+      "key": "table",
+      "live": "[class*='gridLR'] > [class*='container-']",
+      "replica": "[data-v=table]"
+    },
+    {
+      "key": "header-name",
+      "live": "[class*='topLeftContainer'] [class*='sampleGridHeader']",
+      "replica": "[data-v=header-name]"
+    },
+    {
+      "key": "header-cell",
+      "live": "[class*='topContainer-'] > [class*='sampleGridHeader']",
+      "replica": "[data-v=header-cell]"
+    },
+    {
+      "key": "header-cell-icon",
+      "live": "[class*='topContainer-'] > [class*='sampleGridHeader'] [class*='iconContainer'] > svg",
+      "replica": "[data-v=header-cell] [class*='iconContainer'] > svg"
+    },
+    {
+      "key": "row-checkbox",
+      "live": "[class*='leftContainer'] [class*='cellRow'] > [class*='checkboxCell']",
+      "replica": "[data-v=row-checkbox]"
+    },
+    {
+      "key": "cell-name",
+      "live": "[class*='leftContainer'] [class*='cellRow'] > div:nth-child(2)",
+      "replica": "[data-v=cell-name]"
+    },
+    {
+      "key": "cell-text",
+      "live": "[class*='content-'] > [class*='cell-']",
+      "replica": "[data-v=cell-text]"
+    },
+    {
+      "key": "file-bean-icon",
+      "live": "[class*='content-'] > [class*='cell-']:nth-child(4) [class*='_bean'][class*='_primary'] > svg",
+      "replica": "[data-v=file-bean] > svg"
+    },
+    {
+      "key": "add-column",
+      "live": "[class*='colActions-'] button",
+      "replica": "[class*='colActions_'] button"
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+/* Values from the site's Tailwind classes (gray-100 #f3f4f6, gray-200 #e5e7eb, gray-500 #6b7280,
+   gray-600 #4b5563, gray-900 #111827). Columns: value 52px, bars, labels 132px; 40/100 on phones. */
+
+.root {
+  position: relative;
+  color: #111827;
+  --cols: 40px 1fr 100px;
+  --gap: 6px;
+}
+@media (min-width: 576px) {
+  .root {
+    --cols: 52px 1fr 132px;
+    --gap: 8px;
+  }
+}
+
+.chart {
+  position: relative;
+}
+
+.grid {
+  position: absolute;
+  inset: 0 calc(100px + var(--gap)) 0 calc(40px + var(--gap));
+  pointer-events: none;
+}
+@media (min-width: 576px) {
+  .grid {
+    inset: 0 calc(132px + var(--gap)) 0 calc(52px + var(--gap));
+  }
+}
+.gridline {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: #f3f4f6;
+}
+
+.rows {
+  position: relative;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: var(--gap);
+  align-items: center;
+  padding: 4px 0;
+  transition: opacity 150ms ease-out;
+  cursor: default;
+}
+
+.value {
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.track {
+  position: relative;
+  height: 12px;
+  min-width: 0;
+}
+
+.bar {
+  height: 100%;
+  border-radius: 6px;
+  opacity: 0.9;
+}
+
+.whisker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  pointer-events: none;
+  transition: opacity 250ms ease-out;
+}
+.whiskerLine,
+.whiskerCapL,
+.whiskerCapR {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #596273;
+}
+.whiskerLine {
+  left: 0;
+  right: 0;
+  height: 1px;
+}
+.whiskerCapL,
+.whiskerCapR {
+  width: 1px;
+  height: 8px;
+}
+.whiskerCapL {
+  left: 0;
+}
+.whiskerCapR {
+  right: 0;
+}
+
+.label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  min-width: 0;
+  font-size: 11px;
+  line-height: 1;
+  text-align: right;
+}
+.name {
+  max-width: 100%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.harness {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 8px;
+  color: #6b7280;
+}
+
+@media (min-width: 576px) {
+  .value,
+  .label {
+    font-size: 12px;
+  }
+  .harness {
+    font-size: 9px;
+  }
+}
+
+.lsvp {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  white-space: nowrap;
+  border-radius: 2px;
+  border: 1px solid #d4b069;
+  background: #d4b069;
+  padding: 1px 4px;
+  font-size: 8px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: #1f1f1f;
+}
+
+/* Tooltip: stays put per row; its card eases between sizes (the site's motion). */
+.tip {
+  position: absolute;
+  z-index: 30;
+  overflow: hidden;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  color: #111827;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  pointer-events: none;
+  font-size: 11px;
+  transition:
+    width 280ms cubic-bezier(0.23, 1, 0.32, 1),
+    height 280ms cubic-bezier(0.23, 1, 0.32, 1),
+    opacity 100ms ease-out;
+}
+.tipInner {
+  padding: 6px 10px;
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.5;
+}
+.tipContent {
+  opacity: 1;
+  transition: opacity 180ms ease-out;
+}
+@starting-style {
+  .tipContent {
+    opacity: 0;
+  }
+}
+.tipTitle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+.swatch {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+}
+.tipScore {
+  margin-top: 4px;
+  font-weight: 600;
+}
+.tipNote {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  line-height: 1.375;
+}
+.muted {
+  color: #4b5563;
+}
+
+.axis {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: var(--gap);
+  margin-top: 12px;
+}
+.ticks {
+  position: relative;
+  height: 16px;
+  border-top: 1px solid #f3f4f6;
+}
+.tick {
+  position: absolute;
+  top: 4px;
+  transform: translateX(-50%);
+  font-size: 10px;
+  color: #4b5563;
+}
+
+/* Reduced motion collapses the entrance: everything appears together (inline transitions are
+   overridden, so no reveal and no wave). */
+@media (prefers-reduced-motion: reduce) {
+  .bar,
+  .whisker,
+  .value,
+  .label {
+    transition: opacity 200ms ease-out !important;
+  }
+  .tip {
+    transition: opacity 100ms ease-out !important;
+  }
+}
+
+/* Footer row (gray-400 note, gray-900 legend, 10px). */
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-top: 16px;
+  font-size: 10px;
+}
+.footnote {
+  color: #9ca3af;
+}
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px 16px;
+}
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}

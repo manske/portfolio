@@ -1,0 +1,176 @@
+{
+  "live_route": "/workflows/100896/parameters",
+  "live_route_filled_sheet": "/workflows/100896/executions/495240/inputs",
+  "replica_route": "/bb-preview/console/workflows/",
+  "width": 1280,
+  "height": 800,
+  "live_root": "#app",
+  "replica_root": ".lc",
+  "notes": "Live reference is pure live values (see reference/workflows.json _notes). Each ignore has its reason in `why`; nav-avatar ignores color and background-color because the demo avatar is the Latch mark, not the user photo.",
+  "checks": [
+    {
+      "key": "nav",
+      "live": "div:has(> #login-container)",
+      "replica": "[data-v=nav]"
+    },
+    {
+      "key": "nav-avatar",
+      "live": "#login-container [class*='_interactive']",
+      "replica": "[data-v=nav-avatar]",
+      "ignore": [
+        "color",
+        "background-color"
+      ]
+    },
+    {
+      "key": "nav-data",
+      "live": "a#data",
+      "replica": "[data-v=nav-data]"
+    },
+    {
+      "key": "nav-workflows",
+      "live": "a#workflows",
+      "replica": "[data-v=nav-workflows]"
+    },
+    {
+      "key": "nav-help",
+      "live": "[data-label='Get Help']",
+      "replica": "[data-v=nav-help]",
+      "ignore": [
+        "opacity"
+      ],
+      "why": "Live help button was in its eye-sore-mode state (opacity 0) at capture; it is 1 in the other screens references. Session state, not a style."
+    },
+    {
+      "key": "wf-header",
+      "live": "div:has(> [class*='_back-button-container'])",
+      "replica": "[data-v=wf-header]"
+    },
+    {
+      "key": "back-link",
+      "live": "[class*='_back-link']",
+      "replica": "[data-v=back-link]"
+    },
+    {
+      "key": "page-title",
+      "live": "[class*='_title-container'] > [class*='_title']",
+      "replica": "[data-v=page-title]"
+    },
+    {
+      "key": "tab",
+      "live": "[class*='_tab-element']",
+      "replica": "[data-v=tab]"
+    },
+    {
+      "key": "tab-selected",
+      "live": "[class*='_tab-element'][class*='_selected']",
+      "replica": "[data-v=tab-selected]"
+    },
+    {
+      "key": "use-test-data",
+      "live": "[data-testid=workflow-params-use-test-data]",
+      "replica": "[data-testid=workflow-params-use-test-data]"
+    },
+    {
+      "key": "runs-table",
+      "live": "[class*='_table'][style*='grid-template-columns']",
+      "replica": "[data-v=runs-table]",
+      "ignore": [
+        "h"
+      ],
+      "why": "Filled 6-row demo samplesheet, and the Optional Arguments section is omitted."
+    },
+    {
+      "key": "table-header",
+      "live": "[class*='_header'][title='Samplesheet']",
+      "replica": "[data-v=table-header]"
+    },
+    {
+      "key": "expand",
+      "live": "[class*='_expand-icon-container']",
+      "replica": "[data-v=expand]"
+    },
+    {
+      "key": "data-cell",
+      "live": "[class*='_data-cell']",
+      "replica": "[data-v=data-cell]"
+    },
+    {
+      "key": "section-title",
+      "live": "[class*='_flow-section-title']",
+      "replica": "[data-v=section-title]"
+    },
+    {
+      "key": "fork-label",
+      "live": "[class*='_param-label']",
+      "replica": "[data-v=fork-label]",
+      "ignore": [
+        "y"
+      ],
+      "why": "Below the samplesheet: the demo shows the redesigned, filled 6-row sheet, taller than the empty live sheet and its error line."
+    },
+    {
+      "key": "fork-toggle",
+      "live": "[role=group][class*='buttonGroup']",
+      "replica": "[data-v=fork-toggle]",
+      "ignore": [
+        "y"
+      ],
+      "why": "Below the samplesheet: the demo shows the redesigned, filled 6-row sheet, taller than the empty live sheet and its error line."
+    },
+    {
+      "key": "fork-pressed",
+      "live": "[role=group][class*='buttonGroup'] button[aria-pressed=true]",
+      "replica": "[data-v=fork-toggle] button[aria-pressed=true]",
+      "ignore": [
+        "y"
+      ],
+      "why": "Below the samplesheet: the demo shows the redesigned, filled 6-row sheet, taller than the empty live sheet and its error line."
+    },
+    {
+      "key": "select",
+      "live": "[class*='styledControl']",
+      "replica": "[data-v=select]",
+      "ignore": [
+        "y"
+      ],
+      "why": "Below the samplesheet: the demo shows the redesigned, filled 6-row sheet, taller than the empty live sheet and its error line."
+    },
+    {
+      "key": "submit-bar",
+      "live": "[class*='_submit-container']",
+      "replica": "[data-v=submit-bar]"
+    },
+    {
+      "key": "notify",
+      "live": "[class*='_submit-container'] button",
+      "replica": "[data-testid=v-notify]"
+    },
+    {
+      "key": "launch",
+      "live": "#launch-workflow",
+      "replica": "#launch-workflow",
+      "ignore": [
+        "background-color",
+        "border-bottom-color",
+        "border-radius",
+        "border-top-color",
+        "color",
+        "line-height",
+        "x"
+      ],
+      "why": "Live Launch shows its disabled colours because the live samplesheet is empty; the demo run is complete, so it is enabled. Design change: a plain primary button instead of the console's split button, so it has full corner radius, the plain Button line height, and sits where the dropdown half was."
+    },
+    {
+      "key": "sidebar-hinter",
+      "live": "[class*='_collapse-hinter'] button",
+      "replica": "[class*='collapse-hinter'] button"
+    }
+  ],
+  "_design_changes": [
+    "2026-11-15: Launch Workflow is a plain primary button, not a split button.",
+    "2026-11-15: Add Row spans the table (the console's intended width: 100%; live, its fit-content tooltip wrapper shrinks it).",
+    "2026-11-15: the run row previews the samplesheet as '6 samples \u00b7 regions' instead of the record dump.",
+    "2026-11-26: the filled samplesheet is Nathan's redesign (Sample Sheet title bar with Sample Files, a checkbox column, Paired End files stacked per sample, Auto-Detect strandedness). It has no live counterpart, so its param-label / sheet-* checks were removed."
+  ]
+}

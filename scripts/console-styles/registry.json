@@ -1,0 +1,10 @@
+{
+  "modules": [
+    "components/tree/index.module.css",
+    "components/jellybean/index.module.css",
+    "components/checkbox/index.module.css",
+    "components/resizeContainer/index.module.css",
+    "components/dropdown/index.module.css",
+    "components/sidebar/index.module.css"
+  ]
+}

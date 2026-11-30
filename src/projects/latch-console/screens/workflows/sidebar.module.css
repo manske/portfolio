@@ -1,0 +1,6 @@
+/* Design change from live (Nathan, 2026-11-27): the GitHub logo in the sidebar's Source Code
+   link takes the link's accent colour like the other link icons (live, its path hardcodes
+   fill #161514). */
+.linkLogo path {
+  fill: currentColor;
+}

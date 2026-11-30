@@ -2,20 +2,22 @@ import Image from "next/image";
 import styles from "./page.module.css";
 import { WorkCardGrid } from "@/components/workCardGrid";
 import { ChunkyIndent } from "@/components/layout";
+import { config } from "@/config";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: `${config.TITLE_BASE}`,
+};
 
 export default function Home() {
   return (
     <>
       <ChunkyIndent className="hero_padding">
         <p className="smalls">
-          Product Designer &amp; Developer,
-          <br className="hidden" /> Introvert,
-          <br className="hidden" /> Aspiring Himbo
+          Design Engineer, Introvert, Aspiring Himbo
         </p>
         <h1 className="larges title">
-          I build
-          <br className="hidden" /> digital
-          <br className="hidden" /> products.
+          I build digital things.
         </h1>
       </ChunkyIndent>
 

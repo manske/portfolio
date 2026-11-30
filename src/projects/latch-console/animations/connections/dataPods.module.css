@@ -1,0 +1,56 @@
+/* Motion for the Data → Pods animation (animations/connections/DataPodsAnimation.tsx). The pod's
+   start-up, the cursor and JupyterLab opening use the Pods animation's styles (../pods.module.css).
+   The terminals and htop change as the real ones do (characters appear, htop redraws in steps); the
+   only eased motion here is each sorted file landing in the file browser, JupyterLab closing, and
+   the loop's crossfade. */
+
+.frame {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* --- JupyterLab closes: the reverse of opening, a little faster (it shrinks back as it fades),
+   so the console under it reads as the place you return to ---------------------------------- */
+.jupyter:not([data-on="true"]) {
+  transition:
+    opacity 240ms var(--ease-out),
+    transform 240ms var(--ease-out);
+}
+
+/* --- the loop's crossfade: the Data tab's root fades in over the open folder (the same page,
+   so only the folder's column goes), then goes instantly once the page under it matches ----- */
+.curtain {
+  position: absolute;
+  inset: 0;
+  z-index: 20000;
+  display: flex;
+  opacity: 0;
+  pointer-events: none;
+}
+.curtain > * {
+  flex: 1;
+  min-width: 0;
+}
+.curtain[data-on="true"] {
+  opacity: 1;
+  transition: opacity 350ms ease;
+}
+
+/* --- a sorted BAM lands in the file browser: it settles into its row as it fades in -------- */
+.frame [data-jp-item$=".namesorted.bam"] {
+  animation: landIn 420ms var(--ease-out) both;
+}
+@keyframes landIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jupyter:not([data-on="true"]),
+  .curtain[data-on="true"],
+  .frame [data-jp-item$=".namesorted.bam"] {
+    transition: none;
+    animation: none;
+  }
+}

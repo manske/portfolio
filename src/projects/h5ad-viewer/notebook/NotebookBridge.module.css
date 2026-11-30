@@ -1,0 +1,50 @@
+/* Presentation only; the cells themselves use product/console.css. */
+.stage {
+  position: relative;
+}
+
+/* Transparent, so the cells sit on the page like the viewer above (the scoped
+   product root otherwise paints a white slab behind them). Doubled class: the
+   product root's background (console.css .h5m-product) is also one class, and
+   that sheet can load after this one, so without the extra weight it won. */
+.notebook.notebook {
+  position: relative;
+  /* 880px, like the viewer, so the cells line up with it. (The console's vertical
+     cell toolbar, which sat outside each cell, is left out of this replica.) */
+  box-sizing: border-box;
+  max-width: 880px;
+  padding: 0;
+  background: transparent;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* The viewer widget output, right under the viewer cell's code (the editor's
+   own 8px bottom padding is the gap; no divider). */
+.viewerStub {
+  padding: 4px 12px 12px;
+}
+
+.logLine {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  white-space: pre;
+}
+
+/* The freshly written category's line: a search-match style tint behind the
+   text (primary-200), no bar or stripe. */
+.logMatch {
+  color: inherit;
+  border-radius: 2px;
+  padding: 1px 0;
+  box-decoration-break: clone;
+}
+
+/* A matplotlib figure under a cell's code, on white like the console's image
+   output, with the editor's 12px side inset. */
+.figureInner {
+  padding: 8px 12px 16px 16px;
+}

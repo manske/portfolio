@@ -1,0 +1,287 @@
+/* Data → Plots (connections/DataPlotsAnimation.tsx): motion, plus the console's JSS styles the
+   picker widget and the Data picker modal need (react-jss isn't synced), copied from the source:
+   components/formInput/formRowBase (FormRowBase) and components/ldataSelector (LDataSelector,
+   LDataSelectorModal), theme values in px. Two shared curves: ease-out for things entering,
+   ease-in-out for the cursor moving across the screen. */
+
+.frame {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- the picker widget: FormRowBase (container, title, subContainer) ---------------------- */
+.formRow {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 4px;
+  flex-grow: 1;
+  flex-shrink: 1;
+  min-width: 0;
+}
+.formTitle {
+  word-wrap: break-word;
+  overflow: hidden;
+  width: 100%;
+  font-size: var(--font-size-body-extra-small);
+  line-height: 18px;
+  letter-spacing: -0.003em;
+  font-weight: var(--font-weight-regular);
+  color: var(--fg-default);
+  margin-bottom: var(--margin-xxxs);
+}
+.formSub {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+}
+
+.cells [data-testid="picker-select-file"] {
+  transition: transform 160ms var(--ease-out);
+}
+.cells[data-picker-pressed="true"] [data-testid="picker-select-file"] {
+  transform: scale(0.97);
+}
+
+/* --- crossfading back to the start ------------------------------------------------------ */
+/* Two copies of the cells, stacked: the live one, and one at the start state that only shows
+   while the loop crossfades back. Once the live one is reset (identical), they swap instantly. */
+.cellsStack {
+  display: grid;
+  flex-grow: 1;
+  flex-shrink: 0;
+}
+.cellsStack > .cells {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+.cellsStack > [data-layer="start"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.cellsStack[data-resetting="true"] > [data-layer="live"] {
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+.cellsStack[data-resetting="true"] > [data-layer="start"] {
+  opacity: 1;
+  transition: opacity 450ms ease;
+}
+
+/* --- the plot renders (as in the Plots animation) ---------------------------------------- */
+/* Its frame comes up with the cell's run ("Updating…"). */
+.widget {
+  animation: enter 360ms var(--ease-out) backwards;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+/* Then the figure builds, each part as the last settles: axes, the spots, the cluster colours
+   spreading out from the middle, the legend. Hidden parts snap back with no transition. */
+.widget [data-part] {
+  transition: none;
+}
+.widget[data-drawn="false"] [data-part="axes"],
+.widget[data-drawn="false"] [data-part="spots"],
+.widget[data-drawn="false"] [data-part="legend"] {
+  opacity: 0;
+}
+.widget[data-drawn="false"] [data-part="color"] {
+  clip-path: circle(0% at 49% 45%);
+}
+.widget[data-drawn="true"] [data-part="color"] {
+  clip-path: circle(34.5% at 49% 45%);
+}
+.widget[data-drawn="true"] [data-part="axes"] {
+  transition: opacity 240ms var(--ease-out);
+}
+.widget[data-drawn="true"] [data-part="spots"] {
+  transition: opacity 320ms var(--ease-out) 180ms;
+}
+.widget[data-drawn="true"] [data-part="color"] {
+  transition: clip-path 1100ms var(--ease-out) 460ms;
+}
+.widget[data-drawn="true"] [data-part="legend"] {
+  transition: opacity 280ms var(--ease-out) 950ms;
+}
+
+/* The h5 viewer (H5Widget): held back under "Updating…" while the cell runs, then it fades up. */
+.widget[data-drawn="false"] [data-part="viewer"] {
+  opacity: 0.25;
+}
+.widget[data-drawn="true"] [data-part="viewer"] {
+  transition: opacity 520ms var(--ease-out);
+}
+
+
+/* --- the Data picker modal (LDataSelectorModal) ------------------------------------------ */
+/* Over the whole frame (the console's modals sit over the nav too). */
+.modalOverlay.modalOverlay {
+  position: absolute;
+  z-index: 9000;
+  transition: opacity 200ms var(--ease-out);
+}
+.modalOverlay[data-open="false"] {
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+.modalDialog {
+  transition: transform 220ms var(--ease-out);
+}
+.modalOverlay[data-open="false"] .modalDialog {
+  transform: scale(0.97);
+  transition: transform 150ms ease-out;
+}
+
+/* ldataSelectorModal, modalVertClass, modalContent */
+.selectorModal:not(#\20) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 64px;
+}
+.selectorVert:not(#\20) {
+  height: 100%;
+  width: 100%;
+}
+.modalContent {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* LDataSelector */
+.selector {
+  display: flex;
+  flex-direction: column;
+  justify-content: stretch;
+  height: 100%;
+  overflow: hidden;
+}
+/* typography.h4. Design change from live (as on the other modals): the regular weight. */
+.selectorTitle:not(#\20) {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: var(--font-weight-regular);
+  color: var(--fg-strong);
+  margin: 0;
+}
+.topButtonRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px;
+  padding-left: 16px;
+  border-bottom: var(--border-solid-light);
+}
+.subControlsRow {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.selectorBody {
+  display: flex;
+  flex-grow: 1;
+  width: 100%;
+  overflow: hidden;
+}
+.ldataContainer {
+  overflow: auto;
+  flex-grow: 1;
+  flex-shrink: 1;
+}
+.ldataTree {
+  height: 100%;
+}
+/* theme.components.modal.row.controls, plus a top border */
+.controlsRow {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: var(--bg-subtle);
+  border-bottom-right-radius: 6px;
+  border-bottom-left-radius: 6px;
+  border-top: var(--border-solid-light);
+}
+.controlsRow [data-testid="selector-select"] {
+  transition: transform 160ms var(--ease-out);
+}
+.controlsRow[data-select-pressed="true"] [data-testid="selector-select"] {
+  transform: scale(0.97);
+}
+
+/* The sidebar: root info until the file is picked, then the file's, crossfading in place. */
+.sidebarStack {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+}
+.sidebarOver.sidebarOver {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+}
+.swap {
+  display: flex;
+  transition: opacity 120ms ease-out;
+}
+.swap[data-shown="false"] {
+  opacity: 0;
+}
+.swap[data-shown="true"] {
+  transition: opacity 220ms var(--ease-out) 40ms;
+}
+/* LDataSidebar inModal + readonly, as LDataSelector renders it: no collapse button, no Open,
+   no Permissions or Access, and no Path card (the modal passes no selection). */
+.inModal [class*="collapse-hover-container"],
+.inModal [data-v="sb-data"] [class*="title-container"] > :has([data-testid="sb-open"]),
+.inModal [data-v="sb-section"],
+.inModal [data-v="sb-data"] [class*="layout-container"] > :has([data-testid="sb-share"]),
+.inModal [data-v="sb-card"] {
+  display: none;
+}
+
+/* --- cursor ------------------------------------------------------------------------------- */
+.cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 10000;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 200ms ease-out,
+    transform 650ms var(--ease-in-out);
+}
+.cursor[data-shown="true"] {
+  opacity: 1;
+}
+.cursor svg {
+  display: block;
+  transform-origin: 2px 1px;
+  transition: transform 90ms ease-out;
+}
+.cursor[data-pressed="true"] svg {
+  transform: scale(0.86);
+}
+
+/* Reduced motion: no loop; the frame rests on the rendered plot (see the animation), still. */
+@media (prefers-reduced-motion: reduce) {
+  .frame *,
+  .frame *::before,
+  .frame *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

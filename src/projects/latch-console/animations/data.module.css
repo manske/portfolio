@@ -1,0 +1,175 @@
+/* Motion for the Data → IGV animation (animations/DataAnimation.tsx). Two shared curves:
+   ease-out for things entering, ease-in-out for the cursor moving across the screen. */
+
+.frame {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* --- pages: the shell stays put, the page under it changes ----------------------------------- */
+.layerData {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  transition: opacity 400ms ease;
+}
+.layerData[data-on="false"] {
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+
+.layerIgv {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  /* Leaving (the loop's reset): fade only, then drop back down once invisible. */
+  transition:
+    opacity 400ms ease,
+    transform 0s linear 400ms;
+}
+.layerIgv[data-on="true"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 320ms var(--ease-out) 60ms,
+    transform 420ms var(--ease-out) 60ms;
+}
+
+/* --- the file landing in the tree --------------------------------------------------------- */
+.rowMoves {
+  transition:
+    transform 380ms var(--ease-out),
+    opacity 300ms var(--ease-out) 80ms;
+}
+.rowBelow[data-landed="false"] {
+  transform: translateY(-29px);
+}
+.rowNew[data-landed="false"] {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+/* A short accent wash on the new row, as an upload landing. */
+.rowNew[data-landed="true"] > div {
+  animation: landed 1400ms ease-out 120ms backwards;
+}
+@keyframes landed {
+  from {
+    background-color: var(--accent-subtle-bg);
+  }
+}
+
+/* --- sidebar: the selected file's info swaps in place -------------------------------------- */
+.sidebarStack {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+}
+.sidebarOver.sidebarOver {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+}
+.swap {
+  display: flex;
+  transition: opacity 120ms ease-out;
+}
+.swap[data-shown="false"] {
+  opacity: 0;
+  pointer-events: none;
+}
+.swap[data-shown="true"] {
+  transition: opacity 220ms var(--ease-out) 40ms;
+}
+.swap [data-testid="sb-open"] {
+  transition: transform 160ms var(--ease-out);
+}
+.swap[data-open-pressed="true"] [data-testid="sb-open"] {
+  transform: scale(0.97);
+}
+
+/* --- cursor ------------------------------------------------------------------------------- */
+.cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 10000;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 200ms ease-out,
+    transform 650ms var(--ease-in-out);
+}
+.cursor[data-shown="true"] {
+  opacity: 1;
+}
+.cursor svg {
+  display: block;
+  transform-origin: 2px 1px;
+  transition: transform 90ms ease-out;
+}
+.cursor[data-pressed="true"] svg {
+  transform: scale(0.86);
+}
+
+/* Reduced motion: no loop; the frame rests on the opened file (see DataAnimation). */
+@media (prefers-reduced-motion: reduce) {
+  .layerData,
+  .layerIgv,
+  .rowMoves,
+  .swap,
+  .cursor {
+    transition: none !important;
+  }
+  .rowNew > div {
+    animation: none !important;
+  }
+}
+
+/* --- reference genome modal ---------------------------------------------------------------- */
+/* Over the whole frame (the console's modals sit over the nav too). */
+.modalOverlay.modalOverlay {
+  position: absolute;
+  z-index: 9000;
+  transition: opacity 200ms var(--ease-out);
+}
+.modalOverlay[data-open="false"] {
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+.modalDialog {
+  transition: transform 220ms var(--ease-out);
+}
+.modalOverlay[data-open="false"] .modalDialog {
+  transform: scale(0.97);
+  transition: transform 150ms ease-out;
+}
+/* The list opens like the console's dropdown (a quick fade). */
+.modalOverlay [data-anim="genome-dropdown"] {
+  transition: opacity 120ms ease-out;
+}
+
+/* igv's browser (its shadow host) stays hidden until a reference is picked. */
+.layerIgv[data-igv-shown="false"] [data-v="igv"] > div:first-child {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .modalOverlay,
+  .modalDialog {
+    transition: none !important;
+  }
+}

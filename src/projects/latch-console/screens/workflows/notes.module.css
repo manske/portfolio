@@ -1,0 +1,25 @@
+/* The Samples section's notes (WorkflowsScreen), tightened for the screenshots: the lead-in sits
+   right on its list, a shallower indent, bullets close together, a smaller gap to the sheet. */
+.notes.notes {
+  padding-top: 0;
+  padding-bottom: var(--margin-xs);
+  /* The markdown container's own flex gap (12px) would sit on top of the list's margin. */
+  gap: 0;
+}
+.notes.notes p {
+  margin: 0;
+  /* Wraps at a comfortable measure rather than running the section's full width. */
+  max-width: 72ch;
+  /* No one-word last line. */
+  text-wrap: pretty;
+}
+.notes.notes ul {
+  margin: var(--margin-xxs) 0 0;
+  padding-left: 18px;
+}
+.notes.notes li {
+  margin: 0;
+}
+.notes.notes li + li {
+  margin-top: 2px;
+}

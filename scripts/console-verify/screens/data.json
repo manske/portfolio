@@ -1,0 +1,257 @@
+{
+  "live_route": "/data",
+  "replica_route": "/bb-preview/console/data/",
+  "width": 1280,
+  "height": 800,
+  "live_root": "#app",
+  "replica_root": ".lc",
+  "checks": [
+    {
+      "key": "nav",
+      "live": "div:has(> #login-container)",
+      "replica": "[data-v=nav]"
+    },
+    {
+      "key": "nav-avatar",
+      "live": "#login-container [class*='_interactive']",
+      "replica": "[data-v=nav-avatar]",
+      "ignore": [
+        "color",
+        "background-color"
+      ]
+    },
+    {
+      "key": "nav-data",
+      "live": "a#data",
+      "replica": "[data-v=nav-data]"
+    },
+    {
+      "key": "nav-registry",
+      "live": "a#catalog",
+      "replica": "[data-v=nav-registry]"
+    },
+    {
+      "key": "nav-plots",
+      "live": "a[data-label=Plots]",
+      "replica": "[data-v=nav-plots]"
+    },
+    {
+      "key": "nav-help",
+      "live": "[data-label='Get Help']",
+      "replica": "[data-v=nav-help]"
+    },
+    {
+      "key": "page-header",
+      "live": "div:has(> [class*='_topbar'])",
+      "replica": "[data-v=page-header]",
+      "ignore": [
+        "w"
+      ],
+      "why": "Design change: the info sidebar is open, so the work area is 324px (the sidebar's width) narrower and the right-aligned header buttons sit 324px further left."
+    },
+    {
+      "key": "page-title",
+      "live": "[class*='_title-container'] > [class*='_title']",
+      "replica": "[data-v=page-title]"
+    },
+    {
+      "key": "button-bar",
+      "live": "[class*='_button-bar']",
+      "replica": "[data-v=button-bar]",
+      "ignore": [
+        "x"
+      ],
+      "why": "Design change: the info sidebar is open, so the work area is 324px (the sidebar's width) narrower and the right-aligned header buttons sit 324px further left."
+    },
+    {
+      "key": "btn-search",
+      "live": "[aria-label='Search Data']",
+      "replica": "[data-v=tip-search] button",
+      "ignore": [
+        "x"
+      ],
+      "why": "Design change: the info sidebar is open, so the work area is 324px (the sidebar's width) narrower and the right-aligned header buttons sit 324px further left."
+    },
+    {
+      "key": "btn-search-icon",
+      "live": "[aria-label='Search Data'] svg",
+      "replica": "[data-v=tip-search] button svg",
+      "ignore": [
+        "x"
+      ],
+      "why": "Design change: the info sidebar is open, so the work area is 324px (the sidebar's width) narrower and the right-aligned header buttons sit 324px further left."
+    },
+    {
+      "key": "separator",
+      "live": "[class*='_button-bar'] > [class*='_separator']",
+      "replica": "[data-v=separator]",
+      "ignore": [
+        "background-color",
+        "x"
+      ],
+      "why": "Deliberate design change: dividers use the -30 neutral (--border-color-subtle) instead of live's --border-color-strong. Design change: the info sidebar is open, so the work area is 324px (the sidebar's width) narrower and the right-aligned header buttons sit 324px further left."
+    },
+    {
+      "key": "btn-datasets",
+      "live": "[class*='_button-bar'] > div:nth-child(5) button",
+      "replica": "[data-v=tip-datasets] button",
+      "ignore": [
+        "x"
+      ],
+      "why": "Design change: the info sidebar is open, so the work area is 324px (the sidebar's width) narrower and the right-aligned header buttons sit 324px further left."
+    },
+    {
+      "key": "btn-upload",
+      "live": "[class*='_button-bar'] > div:last-child button",
+      "replica": "[data-v=tip-upload] button",
+      "ignore": [
+        "x"
+      ],
+      "why": "Design change: the info sidebar is open, so the work area is 324px (the sidebar's width) narrower and the right-aligned header buttons sit 324px further left."
+    },
+    {
+      "key": "tree",
+      "live": "[class*='_1PrjTq_container']",
+      "replica": "[data-v=tree]",
+      "ignore": [
+        "w"
+      ],
+      "why": "Design change: the info sidebar is open, so the work area is 324px (the sidebar's width) narrower and the right-aligned header buttons sit 324px further left."
+    },
+    {
+      "key": "column",
+      "live": "[class*='N25sRG_container']",
+      "replica": "[data-v=col0]"
+    },
+    {
+      "key": "row-shared",
+      "live": "[class*='N25sRG_scroll-container'] > [class*='WM085W_container']",
+      "replica": "[data-v=col0-shared]"
+    },
+    {
+      "key": "row-shared-name",
+      "live": "[class*='N25sRG_scroll-container'] > [class*='WM085W_container'] span[class*='_name']",
+      "replica": "[data-v=col0-shared-name]"
+    },
+    {
+      "key": "row-shared-icon",
+      "live": "[class*='N25sRG_scroll-container'] > [class*='WM085W_container'] svg",
+      "replica": "[data-v=col0-shared] svg"
+    },
+    {
+      "key": "row-first",
+      "live": "[class*='N25sRG_row'] [class*='WM085W_container']",
+      "replica": "[data-v=col0-row0]"
+    },
+    {
+      "key": "row-first-folder-icon",
+      "live": "[class*='N25sRG_row'] [class*='WM085W_container'] svg",
+      "replica": "[data-v=col0-row0] svg"
+    },
+    {
+      "key": "row-first-more",
+      "live": "[class*='N25sRG_row'] [class*='_more-icon-container']",
+      "replica": "[data-v=col0-row0] [class*='more-icon-container']"
+    }
+  ],
+  "_pending_live_capture": {
+    "why": "The info sidebar is open now (design change). These checks move into `checks` once their live values are captured: select mouse_brain-like file in a signed-in console with the sidebar open, then run probe.js with these selectors.",
+    "checks": [
+      {
+        "key": "sidebar",
+        "live": "[class*='_collapse-container'][aria-expanded=true]",
+        "replica": "[data-v=sidebar]"
+      },
+      {
+        "key": "sb-data",
+        "live": "[class*='_collapse-container'][aria-expanded=true] [class*='_data-container']",
+        "replica": "[data-v=sb-data]"
+      },
+      {
+        "key": "sb-title",
+        "live": "[class*='_collapse-container'][aria-expanded=true] [class*='_title-container'] > [class*='_title']",
+        "replica": "[data-v=sb-title]"
+      },
+      {
+        "key": "sb-description",
+        "live": "[class*='_collapse-container'][aria-expanded=true] [class*='_title-container'] > [class*='_description'] > div",
+        "replica": "[data-v=sb-description]"
+      },
+      {
+        "key": "sb-open",
+        "live": "[class*='_collapse-container'][aria-expanded=true] [class*='_actions'] button",
+        "replica": "[data-testid=sb-open]"
+      },
+      {
+        "key": "sb-meta",
+        "live": "[class*='_collapse-container'][aria-expanded=true] [class*='_lone-basic-section']",
+        "replica": "[data-v=sb-meta]"
+      },
+      {
+        "key": "sb-kv",
+        "live": "[class*='_collapse-container'][aria-expanded=true] [class*='_meta-entry']",
+        "replica": "[data-v=sb-kv]"
+      },
+      {
+        "key": "sb-kv-key",
+        "live": "[class*='_collapse-container'][aria-expanded=true] [class*='_meta-entry'] [class*='_key-text']",
+        "replica": "[data-v=sb-kv-key]"
+      },
+      {
+        "key": "sb-kv-value",
+        "live": "[class*='_collapse-container'][aria-expanded=true] [class*='_meta-entry'] [class*='_value-text']",
+        "replica": "[data-v=sb-kv-value]"
+      },
+      {
+        "key": "sb-section-title",
+        "live": "[class*='_collapse-container'][aria-expanded=true] [class*='_basic-section'] ~ div > [class*='_title'], [class*='_collapse-container'][aria-expanded=true] div:has(> [class*='_basic-section']) > [class*='_title']",
+        "replica": "[data-v=sb-section-title]"
+      },
+      {
+        "key": "sb-select",
+        "live": "[class*='_collapse-container'][aria-expanded=true] [class*='_meta-entry'] [role=button]",
+        "replica": "[data-v=sb-select]"
+      },
+      {
+        "key": "sb-share",
+        "live": "[class*='_collapse-container'][aria-expanded=true] [class*='_basic-section'] > div > button",
+        "replica": "[data-testid=sb-share]"
+      },
+      {
+        "key": "sb-card",
+        "live": "[class*='_collapse-container'][aria-expanded=true] [class*='_side-bar-card']",
+        "replica": "[data-v=sb-card]"
+      },
+      {
+        "key": "sb-path",
+        "live": "[class*='_collapse-container'][aria-expanded=true] [class*='_string-container']",
+        "replica": "[data-v=sb-path]"
+      },
+      {
+        "key": "sb-events-title",
+        "live": "[class*='_collapse-container'][aria-expanded=true] [class*='_lone-basic-section'] [class*='containerTitle']",
+        "replica": "[data-v=sb-events-title]"
+      },
+      {
+        "key": "sb-event-header",
+        "live": "[class*='_collapse-container'][aria-expanded=true] [class*='card'] [class*='header']",
+        "replica": "[data-v=sb-event-header]"
+      },
+      {
+        "key": "sb-event-line",
+        "live": "[class*='_collapse-container'][aria-expanded=true] [class*='card'] [class*='information'] > [class*='contentLine']",
+        "replica": "[data-v=sb-event-line]"
+      }
+    ]
+  },
+  "_design_changes": [
+    "Info sidebar open (the console's default when not collapsed), showing the selected mouse_brain.h5ad: built from components/sidebar + sidebar/ldata + eventCard source, with demo provenance (created by a pod over LData Fuse, last viewed in the console). Not yet checked against live; see _pending_live_capture.",
+    "Toolbar dividers use the -30 neutral (see the separator check's ignore).",
+    "No copy-node-URI button beside the sidebar's Data Id.",
+    "The sidebar's 'Members can' select is inline (ghost flavor, sized to its text) instead of a bordered full-width field.",
+    "\"See Full History \u00bb\" has no underline.",
+    "The provenance event's link is an inline 12px icon right after its text, not a padded square button.",
+    "Provenance event icons are centred on the event's first line (3px down), not pinned to the top.",
+    "The provenance event's link icon is ArrowUpRight in the line's muted text colour, not a blue chain link."
+  ]
+}

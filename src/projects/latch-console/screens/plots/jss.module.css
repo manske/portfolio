@@ -1,0 +1,73 @@
+/* The console's legacy JSS styles the Plots replicas need, recreated as a CSS module from their
+   createUseStyles definitions (the rules the console generates at runtime), rem → px at 14px:
+   - components/tooltip       → .tipContainer, .tipCenter (wrapper around a tooltipped control)
+   - components/formInput     → .fieldContainer, .fieldSub (FormInputText's outer layout)
+   - components/multiToggle   → .toggle* (flavor "white", size "sm")
+*/
+
+/* tooltip */
+.tipContainer {
+  width: fit-content;
+  height: 100%;
+  display: flex;
+  transition: color 0.2s;
+}
+.tipCenter {
+  align-items: center;
+}
+
+/* formInput */
+.fieldContainer {
+  gap: 4px;
+  display: flex;
+  flex-grow: 1;
+  min-width: 0px;
+  align-items: flex-start;
+  flex-shrink: 1;
+  flex-direction: column;
+  justify-content: center;
+}
+.fieldSub {
+  gap: 8px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+/* multiToggle, white flavor, sm */
+.toggle {
+  display: flex;
+  border-radius: var(--border-radius-large);
+  box-shadow: inset 0 0 0 0.5px var(--border-color-default);
+  background-color: var(--bg-inset);
+  padding: 2px;
+}
+.toggle :global(.lucide):not(#\20) {
+  font-size: 1em;
+}
+.toggleButton {
+  gap: 6px;
+  display: flex;
+  transition: 0.2s ease-out;
+  align-items: center;
+  white-space: nowrap;
+  justify-content: center;
+  padding: 5px 12px;
+  font-size: 12.04px;
+  line-height: 1.5em;
+  letter-spacing: 0.012em;
+  color: var(--fg-default);
+  border-radius: var(--border-radius-inner-large);
+  cursor: pointer;
+  user-select: none;
+}
+.toggleButton:hover:not(.toggleActive) {
+  color: var(--accent-fg);
+  transition: 0.2s ease-out;
+}
+.toggleActive {
+  color: var(--accent-fg);
+  box-shadow: inset 0 0 0 0.5px var(--border-color-raised), var(--box-shadow-button-secondary);
+  transition: 0.2s ease-out;
+  background-color: var(--bg-raised);
+}

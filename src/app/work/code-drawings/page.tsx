@@ -28,9 +28,9 @@ export default function Page() {
             <h3>Math is a beautiful thing. </h3>
             <hr className="tick" />
             <p>
-              A small poster series that tries to bridge the gap between coding
-              and design. Each poster image was drawn by the code below it using
-              the Processing graphical library.{" "}
+              A small poster series that connects coding and design. The code
+              printed below each poster drew its image, with the Processing
+              graphics library.
             </p>
           </div>
         </div>

@@ -1,0 +1,115 @@
+/* The Registry page's legacy JSS styles (pages/Catalog/index.tsx, components/catalog/
+   catalogTableGrid and friends), as the console compiles them: each rule copied from the live
+   page's generated stylesheet, with class names `name-0-2-N` -> `name_N`, rem -> px at the
+   console's 14px root, and the console's global .icon/.lucide classes kept global. */
+.container_149 { width: fit-content; height: 100%; display: flex; transition: color 0.2s; }
+.center_151 { align-items: center; }
+.iconShadow_487 { filter: drop-shadow(rgba(107, 119, 140, 0.16) 0px 1px 1px); }
+.textContainer_485 { overflow: hidden; }
+.text_486 { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.ok_482 { color: rgb(37, 56, 88); text-decoration: underline; }
+.textContainer_483 { overflow: hidden; }
+.text_484 { white-space: nowrap; text-overflow: ellipsis; }
+.container_463 { display: flex; outline: none; transition: background-color 0.2s ease-out; }
+.container_463.calloutHightlight_464 { background-color: rgba(0, 149, 255, 0.08); }
+.highlighterContainer_468 { z-index: 99; position: absolute; }
+.highlighterContainer_468.noHighlight_481 { display: none; pointer-events: none; }
+.highlighterContainer_468.noHighlight_481, .highlighterContainer_468 > .highlighter_469 { box-shadow: none; border-color: transparent; }
+.highlighter_469 { inset: -2px; border: var(--border-active-medium); z-index: 1; position: absolute; border-radius: 3px; pointer-events: none; }
+.searchMatchHighlight_472 { display: none; }
+.value_475 { gap: 4px; display: flex; padding: 4px 8px; overflow: hidden; font-size: 12.04px; align-items: center; line-height: 1.5em; user-select: none; letter-spacing: 0.012em; }
+.ellipsis_477 { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.textValue_478 { padding: 4px 0px; }
+.headerBaseStyling_330 { color: rgb(16, 20, 38); display: flex; font-size: 12.04px; background: rgb(255, 255, 255); border-top: var(--border-solid-medium); align-items: center; line-height: 1.5em; border-bottom: var(--border-solid-medium); letter-spacing: 0.012em; }
+.sampleGridHeader_331 { height: 32px; padding: 2px 4px 2px 8px; }
+.sampleGridHeader_331:hover .dropdownButton_338 { opacity: 1; }
+.tooltipContainer_334 { gap: 2px; padding: 2px 2px 2px 0px; min-width: 0px; flex-shrink: 1; }
+.iconContainer_335 :global(.icon):not(#_), .iconContainer_335 :global(.lucide):not(#_) { display: flex; font-size: 14px; align-items: center; }
+.pushdown_336 { flex-grow: 1; }
+.dropdownButton_338 { opacity: 0; transition: opacity 0.2s ease-out; }
+.resizeDragArea_339 { top: 0px; right: -5px; width: 10px; bottom: 0px; cursor: col-resize; display: flex; z-index: 90; position: absolute; transition: background 0.2s ease-out; align-items: stretch; padding-top: 6px; justify-content: center; }
+.displayNameOverflow_345 { overflow: hidden; flex-grow: 1; flex-shrink: 1; line-height: 24px; white-space: nowrap; padding-left: 6px; text-overflow: ellipsis; }
+.borderRight_354 { top: 0px; right: 0px; width: 1px; bottom: 0px; position: absolute; background: rgb(223, 225, 230); }
+.focusDisplayContainer_457 { border: 2px solid transparent; padding: 2px; z-index: 1; position: relative; transition: border 0.2s ease-out; border-radius: 6px; }
+.container_459 { position: relative; }
+.container_459:focus { outline: none; }
+.container_309 { display: grid; z-index: 10; overflow: auto; position: relative; flex-grow: 1; grid-template: "topLeft top topRight" 32px "shader shader shader" min-content "left content right" min-content "bottomLeft bottom bottomRight" min-content "empty3 empty3 empty3" 320px / min-content auto min-content; }
+.content_310 { position: relative; grid-area: content; min-width: 100%; }
+.cell_311 { background: var(--bg-surface); border-right: var(--border-solid-medium); border-bottom: var(--border-solid-medium); }
+.bottomCell_312 { display: flex; padding-left: 8px; border-bottom-width: medium; border-bottom-style: none; border-bottom-color: currentcolor; }
+.checkboxCell_313 { width: 32px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; display: flex; align-items: center; justify-content: center; }
+.cellRow_314 { display: flex; }
+.leftContainer_315 { left: 0px; z-index: 40; position: sticky; grid-area: left; }
+.topShader_316 { top: 32px; z-index: 45; position: sticky; grid-area: shader; }
+.topShader_316 > div { width: 100%; height: 8px; position: absolute; background: linear-gradient(rgba(0, 0, 0, 0.04) 0%, rgba(0, 0, 0, 0) 100%); }
+.topContainerBase_317 { top: 0px; display: flex; position: sticky; background: var(--bg-surface); align-items: center; }
+.topContainer_318 { z-index: 44; grid-area: top; min-width: 100%; box-shadow: rgb(223, 225, 230) 0px -1px 0px 0px inset, rgb(223, 225, 230) 0px 1px 0px 0px inset; overflow-x: hidden; }
+.topLeftContainer_319 { left: 0px; z-index: 45; grid-area: topLeft; }
+.topLeftContainer_319 .checkboxCell_313 { height: 100%; border-top: var(--border-solid-medium); border-bottom: var(--border-solid-medium); }
+.topRightContainer_320 { right: 0px; display: flex; z-index: 45; grid-area: topRight; background: transparent; border-top: var(--border-solid-medium); align-items: stretch; border-bottom: var(--border-solid-medium); }
+.addCell_325 { height: 34px; z-index: 39; grid-area: bottomLeft; }
+.colActions_326 { display: flex; background: rgb(255, 255, 255); align-items: center; padding-right: 8px; }
+.colActionsGradient_327 { width: 8px; background: linear-gradient(90deg, transparent 0%, var(--bg-surface) 100%); }
+.filterCardContainer_306 { gap: 2px; display: flex; overflow: auto; text-wrap: nowrap; white-space-collapse: collapse; }
+.addFilterButton_307 { color: var(--fg-default); border-radius: 9999px; }
+.addFilterButton_307:not(:hover) { background: transparent; }
+.pushdown_301 { flex-grow: 1; }
+.subButtonRow_303 { gap: 4px; display: flex; align-items: center; }
+.tick_304 { width: 2px; height: 6px; margin: 0px 4px; background: rgb(223, 225, 230); border-radius: 2px; }
+.toolbar_305 { gap: 8px; color: var(--fg-default); display: flex; flex-grow: 1; font-size: 14px; min-height: 24px; align-items: center; line-height: 1.5em; letter-spacing: 0.012em; }
+.iconShadow_256 { filter: drop-shadow(rgba(107, 119, 140, 0.16) 0px 1px 1px); }
+.container_89 { display: flex; flex-grow: 1; }
+.main_90 { display: flex; flex-grow: 1; flex-direction: column; }
+.workArea_93 { display: grid; overflow: hidden; position: relative; flex-grow: 1; grid-template-rows: auto 1fr; grid-template-columns: min-content minmax(0px, 1fr); }
+.gridElement_95 { display: flex; }
+.gridL_96 { align-self: stretch; border-left-width: medium; border-left-style: none; border-left-color: currentcolor; grid-row-end: span 2; padding-left: var(--page-gutter); }
+.gridL_96 .toolbar_100 { padding: 6px 4px; flex-grow: unset; margin-left: -8px; }
+.gridL_96 .projectsList_113 { margin-left: -24px; }
+.gridUR_97 { align-self: center; align-items: stretch; border-right-width: medium; border-right-style: none; border-right-color: currentcolor; padding-right: var(--page-gutter); flex-direction: column; padding-bottom: 4px; }
+.gridLR_98 { padding: 0px; overflow: auto; border-right-width: medium; border-right-style: none; border-right-color: currentcolor; flex-direction: column; }
+.spaceBetweenContainer_99 { gap: 4px; display: flex; flex-grow: 1; min-width: 0px; flex-shrink: 1; justify-content: space-between; }
+.toolbar_100 { gap: 8px; color: rgb(23, 43, 77); display: flex; padding: 2px 0px 2px 4px; font-size: 14px; align-items: center; line-height: 1.5em; letter-spacing: 0.012em; }
+.subToolbarContainer_101 { gap: 4px; display: flex; flex-grow: 1; align-items: stretch; padding-top: 4px; padding-left: 12px; flex-direction: column; }
+.tableTitleContainer_103 { gap: 8px; display: flex; overflow: hidden; align-items: center; flex-shrink: 1; white-space: nowrap; padding-left: 8px; }
+.pushdown_104 { flex-grow: 1; }
+.buttons_105 { gap: 8px; display: flex; align-items: center; }
+.sideNavbar_106 { display: flex; }
+.sideNavbarContainer_111 { display: flex; border-right: var(--border-solid-light); }
+.resizeSubContainer_112 { display: flex; align-items: stretch; flex-direction: column; }
+.projectsList_113 { display: flex; overflow: auto; flex-grow: 1; flex-shrink: 1; flex-direction: column; padding-bottom: 48px; }
+.sampleGridContainer_118 { position: relative; }
+.experimentListContainer_142 { display: flex; flex-direction: column; padding-bottom: 6px; }
+.detailText_147 { color: rgb(94, 108, 132); font-size: 12.04px; line-height: 1.5em; letter-spacing: 0.012em; }
+.rightGridLines_328 { grid-area: right; background-size: 100% 34px; background-image: linear-gradient(transparent 0px, transparent 33px, rgb(223, 225, 230) 33px, rgb(223, 225, 230) 34px); background-repeat: repeat-y; }
+
+/* In the live page JSS is injected after the component CSS modules, so on equal specificity it
+   wins over .bean; here the module order isn't guaranteed, so the class is doubled to keep that. */
+.addFilterButton_307.addFilterButton_307 { color: var(--fg-default); border-radius: 9999px; }
+.addFilterButton_307.addFilterButton_307:not(:hover) { background: transparent; }
+
+/* Workaround for styles/guard.css: its `all: revert` on svg also drops SVG presentation
+   attributes (they count as author styles), so lucide-react icons lose fill="none" /
+   stroke="currentColor" and render as solid black shapes. Put the attributes back for
+   lucide-react's icons (class lucide-<name>); the console's own fill icons don't need it. */
+.container_89 :global(svg[class*="lucide-"]) {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* catalogFilter/card (its index.module.css): the filter chip is a round jellybean in the default
+   text colour; its dropdown stacks the operator row over the value input. */
+.filterJelly.filterJelly { border-radius: var(--border-radius-circle); color: var(--fg-default); }
+.filterDropdown { display: flex; flex-direction: column; gap: var(--margin-xs); padding: var(--margin-xxs) var(--margin-xs); }
+.filterRow { display: flex; gap: var(--margin-xs); align-items: center; }
+/* The value select (design change, Nathan 2026-11-29): a form input holding the chosen value's
+   enum bean, with a chevron, as the Registry's enum cells edit. */
+.filterSelect { flex: 1; display: flex; align-items: center; gap: var(--margin-xs); min-height: 28px; padding: 0 var(--margin-xs); cursor: pointer; }
+.filterSelect :global(.icon) { width: 14px; height: 14px; color: var(--fg-subtle); }
+.filterSelectPlaceholder { color: var(--fg-subtle); font-size: var(--font-size-body-small); }
+
+/* Design change (Nathan, 2026-11-29): the selected table in the project tree one step darker than
+   the console's accent-subtle-bg (primary-50), as the Data tree's selection path. Doubled to sit
+   over the generated tree's `.tree-item.selected` (an id-weight :not, as that sheet can load later). */
+.treeSelected:not(#\20) { background: var(--color-primary-100); }

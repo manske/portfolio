@@ -1,0 +1,30 @@
+// GENERATED copy of console src/components/icons/typeSquarePlus/index.tsx (scripts/sync-console-styles.mjs). Do not edit.
+import classNames from "classnames";
+import * as React from "react";
+
+import { latchIconClassName } from "../latchIcons";
+
+export const TypeSquarePlus = ({
+  className,
+  style,
+}: {
+  className?: string;
+  style?: React.CSSProperties;
+}) => {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={classNames(className, latchIconClassName)}
+      style={style}
+    >
+      <path
+        fillRule="evenodd"
+        clipRule="evenodd"
+        d="M4.29289 4.29289C4.48043 4.10536 4.73478 4 5 4H19C19.2652 4 19.5196 4.10536 19.7071 4.29289C19.8946 4.48043 20 4.73478 20 5V13C20 13.5523 20.4477 14 21 14C21.5523 14 22 13.5523 22 13V5C22 4.20435 21.6839 3.44129 21.1213 2.87868C20.5587 2.31607 19.7957 2 19 2H5C4.20435 2 3.44129 2.31607 2.87868 2.87868C2.31607 3.44129 2 4.20435 2 5V19C2 19.7957 2.31607 20.5587 2.87868 21.1213C3.44129 21.6839 4.20435 22 5 22H13C13.5523 22 14 21.5523 14 21C14 20.4477 13.5523 20 13 20H5C4.73478 20 4.48043 19.8946 4.29289 19.7071C4.10536 19.5196 4 19.2652 4 19V5C4 4.73478 4.10536 4.48043 4.29289 4.29289ZM8 7C7.44772 7 7 7.44772 7 8V9C7 9.55228 7.44772 10 8 10C8.55228 10 9 9.55228 9 9H11V15H10.5C9.94772 15 9.5 15.4477 9.5 16C9.5 16.5523 9.94772 17 10.5 17H12H13.5C14.0523 17 14.5 16.5523 14.5 16C14.5 15.4477 14.0523 15 13.5 15H13V9H15C15 9.55228 15.4477 10 16 10C16.5523 10 17 9.55228 17 9V8C17 7.44772 16.5523 7 16 7H12H8ZM19 15C19.5523 15 20 15.4477 20 16V18H22C22.5523 18 23 18.4477 23 19C23 19.5523 22.5523 20 22 20H20V22C20 22.5523 19.5523 23 19 23C18.4477 23 18 22.5523 18 22V20H16C15.4477 20 15 19.5523 15 19C15 18.4477 15.4477 18 16 18H18V16C18 15.4477 18.4477 15 19 15Z"
+        fill="currentcolor"
+      />
+    </svg>
+  );
+};

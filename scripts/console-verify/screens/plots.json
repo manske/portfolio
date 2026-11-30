@@ -1,0 +1,216 @@
+{
+  "live_route": "/plots",
+  "replica_route": "/bb-preview/console/plots/",
+  "width": 1280,
+  "height": 800,
+  "live_root": "#app",
+  "replica_root": ".lc",
+  "checks": [
+    {
+      "key": "nav",
+      "live": "div:has(> #login-container)",
+      "replica": "[data-v=nav]"
+    },
+    {
+      "key": "nav-avatar",
+      "live": "#login-container [class*='_interactive']",
+      "replica": "[data-v=nav-avatar]",
+      "ignore": [
+        "color",
+        "background-color"
+      ]
+    },
+    {
+      "key": "nav-data",
+      "live": "a#data",
+      "replica": "[data-v=nav-data]"
+    },
+    {
+      "key": "nav-registry",
+      "live": "a#catalog",
+      "replica": "[data-v=nav-registry]"
+    },
+    {
+      "key": "nav-plots",
+      "live": "a[data-label=Plots]",
+      "replica": "[data-v=nav-plots]"
+    },
+    {
+      "key": "nav-help",
+      "live": "[data-label='Get Help']",
+      "replica": "[data-v=nav-help]"
+    },
+    {
+      "key": "plots-container",
+      "live": "#app > div:nth-child(2)",
+      "replica": "[data-testid=plots-container]"
+    },
+    {
+      "key": "page-header",
+      "live": "div:has(> [class*='_topbar'])",
+      "replica": "[data-testid=page-header]"
+    },
+    {
+      "key": "page-title",
+      "live": "[class*='_title-container'] > [class*='_title']",
+      "replica": "[data-testid=page-title]"
+    },
+    {
+      "key": "subtitle",
+      "live": "[class*='_topbar'] > [class*='_subtitle']",
+      "replica": "[data-testid=page-header] > div > div:nth-child(2)"
+    },
+    {
+      "key": "learn-button",
+      "live": "[class*='_learn-button-icon']",
+      "replica": "[data-testid=page-header] button[data-label=Learn]"
+    },
+    {
+      "key": "tab",
+      "live": "[class*='_tab-element'][class*='_selected']",
+      "replica": "[data-testid=tab-my-plots]"
+    },
+    {
+      "key": "tab-label",
+      "live": "[class*='_tab-element'][class*='_selected'] > [class*='_tab-label']",
+      "replica": "[data-testid=tab-my-plots] > span"
+    },
+    {
+      "key": "tab-templates",
+      "live": "[class*='_links'] > a:nth-child(2)",
+      "replica": "[data-testid=page-header] > div:nth-child(2) > a:nth-child(2)"
+    },
+    {
+      "key": "prompter-title",
+      "live": "[class*='_agent-prompter-title']",
+      "replica": "[data-testid=prompter-title]"
+    },
+    {
+      "key": "prompt-box",
+      "live": "[class*='_prompt-input-container']",
+      "replica": "[data-testid=prompt-box]",
+      "ignore": [
+        "border-radius",
+        "h"
+      ],
+      "why": "Design change: the prompt box is 40px shorter without its mode row, 4px taller for the round send button's even inset, and its corners (24.5px) are concentric with that button."
+    },
+    {
+      "key": "start-button",
+      "live": "[class*='_prompt-controls'] > button",
+      "replica": "[data-testid=start-button]",
+      "ignore": [
+        "background-color",
+        "border-bottom-color",
+        "border-top-color",
+        "box-shadow",
+        "color",
+        "gap",
+        "letter-spacing",
+        "line-height",
+        "padding-bottom",
+        "padding-left",
+        "padding-right",
+        "padding-top",
+        "w",
+        "x",
+        "y"
+      ],
+      "why": "Design change: the mode row is removed from the agent prompt, so everything below it sits 40px higher; and Start is a 32px round arrow button (icon only), not the text pill."
+    },
+    {
+      "key": "example-chip",
+      "live": "[class*='_agent-prompt-examples'] > button",
+      "replica": "[data-testid=example-chip]",
+      "ignore": [
+        "y"
+      ],
+      "why": "Design change: the mode row is removed from the agent prompt, so everything below it sits 40px higher."
+    },
+    {
+      "key": "grid-toolbar",
+      "live": "[class*='_work-area'] > [class*='_toolbar']",
+      "replica": "[data-testid=grid-toolbar]",
+      "ignore": [
+        "y"
+      ],
+      "why": "Design change: the mode row is removed from the agent prompt, so everything below it sits 40px higher."
+    },
+    {
+      "key": "search-input",
+      "live": "[class*='_search-input'] input",
+      "replica": "[data-testid=search]",
+      "ignore": [
+        "y"
+      ],
+      "why": "Design change: the mode row is removed from the agent prompt, so everything below it sits 40px higher."
+    },
+    {
+      "key": "view-toggle",
+      "live": "div[class*='whiteFlavor'][class*='sm-']",
+      "replica": "[data-testid=view-toggle]",
+      "ignore": [
+        "y"
+      ],
+      "why": "Design change: the mode row is removed from the agent prompt, so everything below it sits 40px higher."
+    },
+    {
+      "key": "new-layout",
+      "live": "[class*='_work-area'] > [class*='_toolbar'] > button:last-child",
+      "replica": "[data-testid=new-layout]",
+      "ignore": [
+        "y"
+      ],
+      "why": "Design change: the mode row is removed from the agent prompt, so everything below it sits 40px higher."
+    },
+    {
+      "key": "plot-card",
+      "live": "[class*='_notebook-grid-item']",
+      "replica": "[data-testid=plot-card]",
+      "ignore": [
+        "y"
+      ],
+      "why": "Design change: the mode row is removed from the agent prompt, so everything below it sits 40px higher."
+    },
+    {
+      "key": "plot-card-color",
+      "live": "[class*='_notebook-grid-color']",
+      "replica": "[data-testid=plot-card-color]",
+      "ignore": [
+        "y"
+      ],
+      "why": "Design change: the mode row is removed from the agent prompt, so everything below it sits 40px higher."
+    },
+    {
+      "key": "plot-card-info",
+      "live": "[class*='_notebook-item-info']",
+      "replica": "[data-testid=plot-card] > div:nth-child(2)",
+      "ignore": [
+        "y"
+      ],
+      "why": "Design change: the mode row is removed from the agent prompt, so everything below it sits 40px higher."
+    },
+    {
+      "key": "search-icon",
+      "live": "[class*='_search-input'] [class*='icon-right-container'] svg",
+      "replica": "[data-testid=grid-toolbar] [class*='icon-right-container'] svg",
+      "ignore": [
+        "y"
+      ],
+      "why": "Design change: the mode row is removed from the agent prompt, so everything below it sits 40px higher."
+    },
+    {
+      "key": "new-layout-icon",
+      "live": "[class*='_work-area'] > [class*='_toolbar'] > button:last-child svg",
+      "replica": "[data-testid=new-layout] svg",
+      "ignore": [
+        "y"
+      ],
+      "why": "Design change: the mode row is removed from the agent prompt, so everything below it sits 40px higher."
+    }
+  ],
+  "_design_changes": [
+    "2026-11-15: the agent prompt's 'Mode: Step by Step / Proactive' row is removed (mode-label, mode-button, mode-icon checks dropped; elements below ignore y).",
+    "2026-11-27: the agent prompt's Start is a round arrow-up button, the box's corners are concentric with it (24.5px), and the controls row gains 4px so the button's inset is even."
+  ]
+}

@@ -1,0 +1,437 @@
+/* JupyterLab 4, default light theme, as a running Latch pod opens it. Values from JupyterLab's
+   @jupyterlab/theme-light-extension variables.css and the core layout (top panel 28px, side
+   tabs 33px, status bar 24px, notebook toolbar 33px, 8px collapser, 64px prompts). There is no
+   live pod to compare against, so this is matched to JupyterLab's public source, not checked. */
+
+.lab {
+  --jp-layout-color0: #fff;
+  --jp-layout-color1: #fff;
+  --jp-layout-color2: #eee;
+  --jp-layout-color3: #bdbdbd;
+  --jp-border-color0: #bdbdbd;
+  --jp-border-color1: #e0e0e0;
+  --jp-border-color2: #eee;
+  --jp-ui-font-color0: rgba(0, 0, 0, 1);
+  --jp-ui-font-color1: rgba(0, 0, 0, 0.87);
+  --jp-ui-font-color2: rgba(0, 0, 0, 0.54);
+  --jp-ui-font-color3: rgba(0, 0, 0, 0.38);
+  --jp-inverse-layout-color3: #616161;
+  --jp-brand-color1: #1976d2;
+  --jp-brand-color2: #64b5f6;
+  --jp-ui-font-family: system-ui, -apple-system, blinkmacsystemfont, "Segoe UI", helvetica, arial,
+    sans-serif;
+  --jp-ui-font-size1: 13px;
+  --jp-ui-font-size0: 11px;
+  --jp-code-font-family: menlo, consolas, "DejaVu Sans Mono", monospace;
+  --jp-code-font-size: 13px;
+  --jp-code-line-height: 1.3077;
+  --jp-cell-editor-background: #f5f5f5;
+  --jp-cell-inprompt-font-color: #307fc1;
+  --jp-cell-outprompt-font-color: #bf5b3d;
+  --jp-content-font-color1: rgba(0, 0, 0, 0.87);
+  --jp-mirror-editor-keyword-color: #008000;
+  --jp-mirror-editor-string-color: #ba2121;
+  --jp-mirror-editor-number-color: #080;
+  --jp-mirror-editor-operator-color: #a2f;
+  --jp-mirror-editor-builtin-color: #008000;
+  --jp-mirror-editor-property-color: #05a;
+  --jp-mirror-editor-comment-color: #408080;
+
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--jp-layout-color3);
+  color: var(--jp-ui-font-color1);
+  font-family: var(--jp-ui-font-family);
+  font-size: var(--jp-ui-font-size1);
+  line-height: 1.3;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Top panel: logo + menu bar */
+.top {
+  display: flex;
+  align-items: center;
+  height: 28px;
+  flex-shrink: 0;
+  background: var(--jp-layout-color0);
+  border-bottom: 1px solid var(--jp-border-color0);
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.2);
+  position: relative;
+  z-index: 2;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 33px;
+  height: 28px;
+}
+.menu {
+  display: flex;
+  height: 100%;
+}
+.menu-item {
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  color: var(--jp-ui-font-color1);
+  cursor: default;
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  gap: 1px;
+}
+
+/* Left side tabs */
+.tabs {
+  display: flex;
+  flex-direction: column;
+  width: 33px;
+  flex-shrink: 0;
+  background: var(--jp-layout-color2);
+  border-right: 1px solid var(--jp-border-color0);
+}
+.tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  color: var(--jp-inverse-layout-color3);
+  border-left: 2px solid transparent;
+}
+.tab-on {
+  composes: tab;
+  background: var(--jp-layout-color1);
+  border-left-color: var(--jp-brand-color1);
+  color: var(--jp-brand-color1);
+}
+
+/* File browser */
+.browser {
+  width: 250px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--jp-layout-color1);
+}
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 32px;
+  padding: 0 8px;
+  color: var(--jp-inverse-layout-color3);
+}
+.tool {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 2px;
+}
+.filter {
+  margin: 4px 12px 6px;
+  height: 24px;
+  border: 1px solid var(--jp-border-color1);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 6px;
+  color: var(--jp-ui-font-color3);
+}
+.crumbs {
+  padding: 4px 12px 8px;
+  color: var(--jp-ui-font-color1);
+}
+.crumbs span {
+  color: var(--jp-ui-font-color2);
+}
+.list-head {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 12px;
+  border-top: 1px solid var(--jp-border-color2);
+  border-bottom: 1px solid var(--jp-border-color2);
+  font-size: var(--jp-ui-font-size0);
+  color: var(--jp-ui-font-color2);
+}
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  padding: 0 12px;
+}
+.item-on {
+  composes: item;
+  background: var(--jp-brand-color1);
+  color: #fff;
+}
+.item-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.item-date {
+  font-size: var(--jp-ui-font-size0);
+  color: var(--jp-ui-font-color2);
+}
+.item-on .item-date {
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* Main dock: tab bar + notebook */
+.main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--jp-layout-color1);
+}
+.dock-tabs {
+  display: flex;
+  height: 28px;
+  flex-shrink: 0;
+  background: var(--jp-layout-color2);
+  border-bottom: 1px solid var(--jp-border-color0);
+}
+.dock-tab {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 10px;
+  min-width: 140px;
+  max-width: 240px;
+  background: var(--jp-layout-color1);
+  border-right: 1px solid var(--jp-border-color0);
+  border-top: 2px solid var(--jp-brand-color1);
+  margin-bottom: -1px;
+}
+.dock-tab-off {
+  composes: dock-tab;
+  background: var(--jp-layout-color2);
+  border-top-color: transparent;
+  color: var(--jp-ui-font-color2);
+  margin-bottom: 0;
+}
+.close {
+  margin-left: auto;
+  color: var(--jp-ui-font-color2);
+}
+
+.nb-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  height: 33px;
+  padding: 0 8px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--jp-border-color1);
+  color: var(--jp-inverse-layout-color3);
+}
+.cell-type {
+  margin-left: 6px;
+  height: 22px;
+  padding: 0 22px 0 6px;
+  border: 1px solid var(--jp-border-color1);
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  color: var(--jp-ui-font-color1);
+  position: relative;
+}
+.kernel {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--jp-ui-font-color1);
+}
+.kernel-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid var(--jp-inverse-layout-color3);
+}
+
+.notebook {
+  flex: 1;
+  overflow: hidden;
+  padding: 12px 24px 12px 4px;
+}
+.cell {
+  display: flex;
+  margin-bottom: 6px;
+}
+.collapser {
+  width: 8px;
+  flex-shrink: 0;
+  margin-right: 4px;
+}
+.cell-active .collapser {
+  background: var(--jp-brand-color2);
+  border-radius: 2px;
+}
+.prompt {
+  width: 64px;
+  flex-shrink: 0;
+  padding-top: 5px;
+  padding-right: 6px;
+  text-align: right;
+  font-family: var(--jp-code-font-family);
+  font-size: var(--jp-code-font-size);
+  line-height: var(--jp-code-line-height);
+  color: var(--jp-cell-inprompt-font-color);
+  opacity: 0.5;
+}
+.cell-active .prompt {
+  opacity: 1;
+}
+.prompt-out {
+  composes: prompt;
+  color: var(--jp-cell-outprompt-font-color);
+}
+.editor {
+  flex: 1;
+  min-width: 0;
+  background: var(--jp-cell-editor-background);
+  border: 1px solid var(--jp-border-color1);
+  border-radius: 0;
+  padding: 4px 4px 4px 8px;
+  font-family: var(--jp-code-font-family);
+  font-size: var(--jp-code-font-size);
+  line-height: var(--jp-code-line-height);
+  white-space: pre;
+  color: #000;
+}
+.output {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 4px 4px 9px;
+  font-family: var(--jp-code-font-family);
+  font-size: var(--jp-code-font-size);
+  line-height: var(--jp-code-line-height);
+  white-space: pre;
+  color: var(--jp-content-font-color1);
+}
+.markdown {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 8px 4px 9px;
+  color: var(--jp-content-font-color1);
+  font-size: 14px;
+  line-height: 1.7;
+}
+.markdown code {
+  font-family: var(--jp-code-font-family);
+  font-size: 13px;
+  background: var(--jp-layout-color2);
+  padding: 1px 5px;
+}
+
+.kw {
+  color: var(--jp-mirror-editor-keyword-color);
+  font-weight: bold;
+}
+.str {
+  color: var(--jp-mirror-editor-string-color);
+}
+.num {
+  color: var(--jp-mirror-editor-number-color);
+}
+.op {
+  color: var(--jp-mirror-editor-operator-color);
+}
+.prop {
+  color: var(--jp-mirror-editor-property-color);
+}
+
+/* Status bar */
+.status {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: 24px;
+  flex-shrink: 0;
+  padding: 0 10px;
+  background: var(--jp-layout-color2);
+  border-top: 1px solid var(--jp-border-color0);
+  font-size: 12px;
+  color: var(--jp-ui-font-color1);
+}
+.switch {
+  width: 22px;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--jp-layout-color3);
+  position: relative;
+}
+.switch::after {
+  content: "";
+  position: absolute;
+  left: 1px;
+  top: 1px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+}
+.status-right {
+  margin-left: auto;
+  display: flex;
+  gap: 14px;
+}
+
+/* Icons: JupyterLab's own are 16px; the console's global `.lucide` rule (120%, 1em) is
+   outranked so they keep JupyterLab's size inside the replica. */
+.ico:not(#\20):not(#\20) {
+  width: 16px;
+  height: 16px;
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.ico-sm:not(#\20):not(#\20) {
+  width: 14px;
+  height: 14px;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.tabs-right {
+  composes: tabs;
+  border-right: 0;
+  border-left: 1px solid var(--jp-border-color0);
+}
+.new-launcher {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  margin-right: 4px;
+  border-radius: 2px;
+  background: var(--jp-brand-color1);
+  color: #fff;
+}
+.h1 {
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.3;
+  margin: 8px 0 10px;
+}
+.com {
+  color: var(--jp-mirror-editor-comment-color);
+  font-style: italic;
+}
+/* Kernel busy: JupyterLab's filled circle (the idle one is the empty ring). */
+.kernel-dot[data-busy] {
+  background: var(--jp-inverse-layout-color3);
+}

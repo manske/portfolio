@@ -34,17 +34,13 @@ export default function Page() {
             <h3>A modern serif typeface</h3>
             <hr className="tick" />
             <p>
-              An attempt of mine at type design which gets its namesake from the{" "}
-              <a
-                href="https://en.wikipedia.org/wiki/RMS_Lusitania"
-                target="_blank"
-                rel="noreferrer"
-              >
+              This typeface is my attempt at type design. It takes its name from the{" "}
+              <Link href="https://en.wikipedia.org/wiki/RMS_Lusitania" target="_blank" inline>
                 Lusitania
-              </a>
-              , a civilian British ocean liner which was sunk by a German U-boat
-              during WWI. The incident is cited as a major reason why the U.S.
-              joined the war on the side of the Allies.{" "}
+              </Link>
+              , a British passenger ship that a German U-boat sank during World War I.
+              Historians say that the sinking was a major reason that the U.S. joined
+              the war on the side of the Allies.
             </p>
           </div>
         </div>

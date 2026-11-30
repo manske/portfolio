@@ -1,0 +1,149 @@
+/* ThemeReel: a screen like the other case studies' (mockup-styler), no browser chrome. */
+.reelScreen {
+  overflow: hidden;
+  background: #fff;
+}
+.reelViewport {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 1920 / 1200;
+}
+.reelImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: top;
+  will-change: clip-path;
+}
+.reelEdgeLayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.reelEdge {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  margin-left: -1px;
+  background: rgb(15 23 42 / 0.18);
+  box-shadow: 0 0 24px 6px rgb(15 23 42 / 0.08);
+  pointer-events: none;
+}
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* Phone frame */
+.phone {
+  border-radius: clamp(22px, 3.4vw, 40px);
+  padding: clamp(4px, 0.6vw, 7px);
+  background: #0e0f12;
+  box-shadow:
+    0 0 0 1px rgb(15 23 42 / 0.12),
+    0 30px 60px -30px rgb(15 23 42 / 0.45);
+}
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: clamp(18px, 2.9vw, 33px);
+}
+@media (max-width: 767px) {
+  .phone {
+    border-radius: 24px;
+    padding: 4px;
+  }
+  .phone img {
+    border-radius: 20px;
+  }
+}
+
+/* SiteScroll */
+.scrollFill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.scrollImg {
+  display: block;
+  width: 100%;
+  height: auto;
+  will-change: transform;
+}
+.scrollViewportManual .scrollFill {
+  overflow-y: auto;
+}
+
+/* Showcase: the shared frame width, and the site's page padding inside it. */
+.showcase {
+  max-width: 960px;
+  margin: 0 auto;
+}
+.page {
+  padding: 28px 32px 32px;
+  background: #fff;
+}
+@media (max-width: 575px) {
+  .page {
+    padding: 18px 16px 20px;
+  }
+}
+
+/* ClosingBand: the scrolling page with two phones over its lower right corner. */
+.closing {
+  position: relative;
+  max-width: 960px;
+  margin: 0 auto;
+  padding-bottom: clamp(56px, 9vw, 96px);
+}
+.closingPhones {
+  position: absolute;
+  right: calc(-1 * clamp(8px, 2vw, 32px));
+  bottom: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(10px, 2vw, 20px);
+  width: clamp(150px, 34%, 340px);
+}
+.closingPhone {
+  flex: 1;
+}
+.closingPhone:first-child {
+  margin-bottom: clamp(16px, 3vw, 36px);
+}
+
+/* Sheet: a single component at real size on the site's white, no window chrome. */
+.sheet {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: clamp(20px, 4vw, 36px);
+  border-radius: 12px;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(15 23 42 / 0.06),
+    0 24px 48px -28px rgb(15 23 42 / 0.25);
+}
+
+/* Component plate, as on the Spok page: a light grey panel with a hairline, the component on
+   white inside it, and a descriptor caption below (outside this module). */
+.plate {
+  padding: clamp(24px, 6vw, 56px);
+  background: #f7f7f8;
+  border: 1px solid #ececef;
+}
+.plateCard {
+  background: #fff;
+  border-radius: 4px;
+  padding: clamp(14px, 3vw, 24px);
+  box-shadow: 0 1px 2px rgb(15 23 42 / 0.06), 0 4px 14px rgb(15 23 42 / 0.05);
+}

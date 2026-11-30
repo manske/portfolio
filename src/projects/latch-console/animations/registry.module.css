@@ -1,0 +1,208 @@
+/* Motion for the Registry animation (animations/RegistryAnimation.tsx): the rows fill in as one
+   block, then the file chips drop into their cells. Ease-out for everything entering. */
+
+.frame {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- rows: every part of the record rows moves together, one entrance ----------------------- */
+.rows {
+  transition:
+    opacity 420ms var(--ease-out),
+    transform 480ms var(--ease-out);
+}
+/* Leaving (the loop's reset): fade only, then drop back down once invisible. */
+.rows[data-shown="false"] {
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 320ms ease,
+    transform 0s linear 320ms;
+}
+
+/* --- file cells: a skeleton of the chip, then the chip ------------------------------------ */
+.fileSlot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* After components/skeletonLoaders SkeletonBaseLoader: a small-radius block whose fill pulses,
+   1.5s. Live it pulses up from clear to --bg-pressed; here from --bg-pressed to the 16% dark
+   neutral, so it never vanishes and reads at the case study's scale. One width for every cell (the
+   file names aren't known until they load), at the chip's height. */
+.skeleton {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  /* A fixed width, about a typical chip's: never the chip's own. */
+  width: 150px;
+  border-radius: var(--border-radius-small);
+  animation: skeletonFade 1.5s ease infinite;
+  transition: opacity 160ms ease-out;
+}
+.fileSlot[data-resolved="true"] .skeleton {
+  opacity: 0;
+}
+@keyframes skeletonFade {
+  0%,
+  100% {
+    background-color: var(--bg-pressed);
+  }
+  50% {
+    background-color: var(--color-dark-neutral-trans-16);
+  }
+}
+
+/* The chip drops into the cell: a short fall from above as it fades in. Back to its loading
+   state with no transition (it only happens while the rows are out of sight). */
+.chip {
+  display: flex;
+  min-width: 0;
+  opacity: 0;
+  transform: translateY(-9px) scale(0.97);
+}
+/* The fade is quick so the fall itself is what you see (the cell clips its first few px). */
+.fileSlot[data-resolved="true"] .chip {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 160ms var(--ease-out) 60ms,
+    transform 460ms var(--ease-out) 60ms;
+}
+
+/* --- the loop's reset: the page crossfades, the nav rail stays -------------------------------- */
+.frame [data-anim="page"] {
+  transition: opacity 400ms ease;
+}
+.frame[data-fading="true"] [data-anim="page"] {
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+
+/* --- the filter: menus open like the console's dropdown (a quick fade), rows close up ---------- */
+.frame [data-anim="add-filter-menu"],
+.frame [data-anim="filter-card"],
+.frame [data-anim="filter-options"] {
+  transition: opacity 120ms ease-out;
+  pointer-events: none;
+}
+/* The cursor on a menu row: the console's option-row hover; pressing it: its :active scale. */
+.frame [data-anim^="add-filter-"][data-hover="true"] > div,
+.frame [data-anim^="filter-option-"][data-hover="true"] > div {
+  background: var(--accent-subtle-bg);
+}
+.frame[data-press-row="true"] [data-anim^="add-filter-"][data-hover="true"],
+.frame[data-press-row="true"] [data-anim^="filter-option-"][data-hover="true"] {
+  transform: scale(0.97);
+}
+/* The value select while its options are open: focused. */
+.frame [data-anim="filter-select"][data-open="true"] {
+  border-color: var(--accent-border);
+}
+/* Records the filter excludes fade where they are; then the rest slide up into place. */
+.frame [data-reg-row] {
+  transition:
+    top 380ms var(--ease-out),
+    opacity 200ms ease-out;
+}
+.frame [data-reg-row][data-dimmed="true"] {
+  opacity: 0;
+}
+
+/* --- the cell edit: the focused cell grows into the enum editor (catalogInput) ----------------- */
+/* The active cell (catalogTableGrid's focus highlighter): an outline and a low shadow, over the
+   cell and the rows below it while it edits. */
+.focus:not(#\20) {
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  min-height: 36px;
+  border: var(--border-active-medium);
+  border-radius: 3px;
+  background: var(--color-light-neutral-00, #fff);
+  box-shadow: 0px 4px 8px rgba(122, 134, 154, 0.14);
+  display: block;
+  transition: opacity 120ms ease-out;
+}
+.focus[data-shown="false"]:not(#\20) {
+  opacity: 0;
+}
+.focus > .highlighter:not(#\20) {
+  border-color: transparent;
+  box-shadow: none;
+}
+.editor {
+  display: flex;
+  flex-direction: column;
+}
+/* theme.components.catalogGrid.memberContainer */
+.memberContainer {
+  display: flex;
+  align-items: center;
+  padding: 6px 8px;
+  gap: 6px;
+}
+.options {
+  padding-bottom: var(--margin-xxs);
+}
+.search {
+  border-top: var(--border-solid-light);
+  padding: var(--margin-xxs) var(--margin-xs) var(--margin-xxxs);
+}
+.focus[data-editing="false"] .options,
+.focus[data-editing="false"] .search {
+  display: none;
+}
+.frame [data-anim^="edit-option-"][data-hover="true"] > div {
+  background: var(--accent-subtle-bg);
+}
+.frame[data-press-row="true"] [data-anim^="edit-option-"][data-hover="true"] {
+  transform: scale(0.97);
+}
+
+/* --- cursor ------------------------------------------------------------------------------- */
+.cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 10000;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 200ms ease-out,
+    transform 650ms cubic-bezier(0.77, 0, 0.175, 1);
+}
+.cursor[data-shown="true"] {
+  opacity: 1;
+}
+.cursor svg {
+  display: block;
+  transform-origin: 2px 1px;
+  transition: transform 90ms ease-out;
+}
+.cursor[data-pressed="true"] svg {
+  transform: scale(0.86);
+}
+
+/* Reduced motion: no loop; the frame rests on the filtered table (see RegistryAnimation). */
+@media (prefers-reduced-motion: reduce) {
+  .rows,
+  .skeleton,
+  .chip,
+  .fileSlot[data-resolved="true"] .chip,
+  .frame [data-reg-row],
+  .frame [data-anim],
+  .focus,
+  .cursor {
+    transition: none !important;
+  }
+  .skeleton {
+    animation: none !important;
+  }
+}

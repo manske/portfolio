@@ -1,0 +1,113 @@
+/* Motion for the Workflows animation (animations/WorkflowsAnimation.tsx). Two shared curves:
+   ease-out for things entering, ease-in-out for the cursor moving across the screen. The rows
+   arriving (clip + slide) run on the Web Animations API in the component; the rest is here,
+   driven by the screen's data-anim / data-shown hooks. */
+
+.frame {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- the loop's reset: the page crossfades, the nav rail stays -------------------------------- */
+.frame [data-anim="page"] {
+  transition: opacity 400ms ease;
+}
+.frame[data-fading="true"] [data-anim="page"] {
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+
+/* --- Import Rows → From Registry -------------------------------------------------------------- */
+/* The list opens like the console's dropdown (a quick fade). */
+.frame [data-anim="import-dropdown"] {
+  transition: opacity 120ms ease-out;
+}
+/* The console's option-row :active press. */
+.frame[data-press-row="true"] [data-anim="from-registry"] {
+  transform: scale(0.97);
+}
+
+/* --- the errors clear (exits are quick), the run row's summary comes in ------------------------ */
+.frame [data-anim="flag"],
+.frame [data-anim="launch-warning"],
+.frame [data-anim="sheet-preview"] {
+  transition: opacity 150ms ease-out;
+}
+.frame [data-anim="flag"][data-shown="true"],
+.frame [data-anim="sheet-preview"][data-shown="true"] {
+  transition: opacity 260ms var(--ease-out) 80ms;
+}
+
+/* --- Launch lights up ------------------------------------------------------------------------ */
+.frame [data-anim="launch"] > button {
+  position: relative;
+  transition:
+    color 300ms var(--ease-out),
+    background 300ms var(--ease-out),
+    box-shadow 300ms var(--ease-out);
+}
+/* The cursor resting on it: the console's primary hover. */
+.frame [data-anim="launch"][data-hover="true"] > button:not([disabled]) {
+  background: var(--color-primary-400);
+  box-shadow: var(--box-shadow-button-hover-primary);
+}
+/* One soft accent ring as it becomes available (opacity only). */
+.frame [data-anim="launch"] > button::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: calc(var(--border-radius-button) + 3px);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+  opacity: 0;
+  pointer-events: none;
+}
+.frame [data-anim="launch"][data-lit="true"] > button::after {
+  animation: lit 900ms ease-out both;
+}
+@keyframes lit {
+  30% {
+    opacity: 0.28;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* --- cursor ------------------------------------------------------------------------------- */
+.cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 10000;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 200ms ease-out,
+    transform 650ms var(--ease-in-out);
+}
+.cursor[data-shown="true"] {
+  opacity: 1;
+}
+.cursor svg {
+  display: block;
+  transform-origin: 2px 1px;
+  transition: transform 90ms ease-out;
+}
+.cursor[data-pressed="true"] svg {
+  transform: scale(0.86);
+}
+
+/* Reduced motion: no loop; the frame rests on the finished form (see WorkflowsAnimation). */
+@media (prefers-reduced-motion: reduce) {
+  .frame [data-anim],
+  .cursor {
+    transition: none !important;
+    animation: none !important;
+  }
+  .frame [data-anim="launch"] > button::after {
+    animation: none !important;
+  }
+}

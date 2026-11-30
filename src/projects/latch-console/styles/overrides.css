@@ -1,0 +1,9 @@
+/* Hand-written design changes on top of the console's generated styles (console.css is rebuilt by
+   scripts/sync-console-styles.mjs, so changes there would be lost). Loaded after console.css;
+   `.lc.lc` outweighs its `.lc` token block. */
+
+/* Design change (Nathan, 2026-11-28): accent text and icons (selected and active states) a touch
+   darker than primary-500, partway to 600, so they read a little firmer on light surfaces. */
+.lc.lc {
+  --accent-fg: color-mix(in srgb, var(--color-primary-500) 60%, var(--color-primary-600));
+}

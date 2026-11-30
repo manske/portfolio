@@ -1,0 +1,7 @@
+/* The console's global `.show-on-hover` rule (pages/PlotsNotebook/cells/base/editMode
+   index.module.css: `:global(.show-on-hover)`), scoped to the replicas at its own specificity.
+   See ./editMode.module.css for why it is here. */
+:where(.lc) .show-on-hover {
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}

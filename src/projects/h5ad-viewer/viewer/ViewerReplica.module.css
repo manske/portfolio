@@ -1,0 +1,134 @@
+.root {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* Category names too long for the column end in an ellipsis. The console's rule asks for
+   text-overflow: ellipsis but never clips the label itself (only its row does), so the text was
+   cut off mid-letter. product/console.css is generated, so the fix lives here. */
+.root :global(.TlDZza_categorical-item-value) {
+  overflow: hidden;
+}
+/* The row's hover actions ("Only" and the "…" menu) sit in a fixed spot just left of the count,
+   out of the layout, so names use the full width and nothing reflows. On hover (or while the
+   menu is open) the pair shows over the end of a long name on the panel's surface. */
+.root :global(.TlDZza_categorical-item-right) {
+  position: relative;
+}
+/* Counts take one width on every row (right-aligned, even-width digits), so the actions slot to
+   their left lines up down the list instead of shifting with each count's width. */
+.root :global(.TlDZza_categorical-item-count) {
+  min-width: 6ch;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.root :global(.h5-row-actions) {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--margin-xxs);
+  padding: 0 var(--margin-xxs);
+}
+.root :global(.TlDZza_container:hover .h5-row-actions),
+.root :global(.h5-row-actions:has(.Hm7vBW_force-show)) {
+  /* A short fade on the left edge, so a long name trails off under the buttons. */
+  padding-left: var(--margin-small);
+  background: linear-gradient(to right, transparent, var(--bg-surface) var(--margin-small));
+}
+
+/* The metadata column's sticky headers (a section's, then the obs's under it) keep the console's
+   frosted glass, with no seam between them: the section header is an exact 41px (it sticks at -1px, so it ends at 40px)
+   and the obs header sticks 1px higher, tucked under it (the section header is the higher layer).
+   The console's 40px assumes the header's content, padding and border add up to exactly 41, which
+   at some zooms they don't, leaving a sub-pixel gap rows show through. */
+.root :global(.f0JaOG_section-header) {
+  box-sizing: border-box;
+  height: 41px;
+  min-height: 41px;
+}
+.root :global(.lpG4HW_header) {
+  top: calc(24px + var(--margin-xs) * 2 - 1px);
+}
+
+/* Captures plot gestures; sits above the canvas, below modebar and panels. */
+.layer {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+/* Plotly's zoom box. */
+.zoomBox {
+  fill: rgba(0, 0, 0, 0.1);
+  stroke: #fff;
+  stroke-width: 1px;
+}
+
+/* CC BY attribution for the bundled public dataset. */
+.credit {
+  margin: 8px 2px 0;
+  /* The console CSS resets <p> margins inside .h5m-product, so the gap is padding. */
+  padding-top: 12px;
+  font: 12px/1.4 var(--h5m-sans, "Inter", system-ui, sans-serif);
+  color: #8993a4;
+}
+
+/* A category row that was just added (e.g. by Annotate) opens its space, fades and settles in,
+   then holds a soft accent tint that fades out, so the eye lands on where the cells went. */
+.root :global(.h5m-row-enter) {
+  overflow: hidden;
+  animation:
+    h5mRowOpen 300ms cubic-bezier(0.23, 1, 0.32, 1) both,
+    h5mRowTint 1600ms ease-out 300ms both;
+}
+.root :global(.h5m-row-enter > *) {
+  animation: h5mRowIn 320ms cubic-bezier(0.23, 1, 0.32, 1) 120ms both;
+}
+@keyframes h5mRowOpen {
+  from {
+    max-height: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+  }
+  to {
+    max-height: 40px;
+  }
+}
+@keyframes h5mRowIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes h5mRowTint {
+  from {
+    background-color: color-mix(in srgb, var(--accent-bg, #1d60fa) 14%, transparent);
+  }
+  to {
+    background-color: transparent;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .root :global(.h5m-row-enter),
+  .root :global(.h5m-row-enter > *) {
+    animation: h5mRowTint 1600ms ease-out both;
+  }
+}
+
+/* A hidden row's name shows it again on click (design change, see CategoricalItem). */
+.root :global(.h5m-hidden-label) {
+  cursor: pointer;
+}

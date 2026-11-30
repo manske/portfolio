@@ -1,0 +1,15 @@
+/* Keeps the portfolio's own global styles (Bootstrap reboot, globals.css) from leaking into the
+   console replicas. Inside .lc, element defaults go back to the browser's, and the console's own
+   rules (console.css, its CSS modules) apply on top. Specificity is one element (:where/:is), so
+   it beats the portfolio's element rules (loaded earlier) but never the console's classes, and
+   console.css's element rules (same weight, loaded after) still win.
+   Loaded before console.css. SVG is deliberately not reverted: `all: revert` would also drop its
+   presentation attributes (lucide's fill="none" / stroke="currentColor"). */
+:where(.lc) :is(a, abbr, b, button, code, dd, dl, dt, em, h1, h2, h3, h4, h5, h6, hr, img, input, label,
+  li, ol, p, pre, select, small, span, strong, table, td, textarea, th, tr, ul) {
+  all: revert;
+  /* The console's universal reset (global.css `*`: border-box, no margin) is zero-specificity, so
+     the revert above would undo it; restore it here. Element rules in console.css still win. */
+  box-sizing: border-box;
+  margin: 0;
+}

@@ -1,0 +1,554 @@
+/*
+ * Scripted stand-ins for pseudo-classes the replay can't trigger for real
+ * (:hover, :focus). Each declaration is copied from the console rule it mirrors.
+ */
+.h5m-product .h5mj-pickerRow-178.is-hover .h5mj-rowSubContainer-181 {
+  color: var(--accent-fg);
+  background: var(--accent-subtle-bg);
+}
+
+.h5m-product .RUvsbq_input.is-focus {
+  background-color: var(--bg-surface);
+  border-color: var(--accent-bg);
+  box-shadow: 0 0 0 3px var(--color-primary-trans-16);
+}
+
+.h5m-product .modebar-btn.is-hover .icon path {
+  fill: rgb(29, 96, 250);
+}
+
+/* Plotly's editable lasso outline + vertex handles. */
+.h5m-product .h5m-lasso {
+  fill: none;
+  stroke: #7f7f7f;
+  stroke-width: 1px;
+  stroke-dasharray: 4 3;
+}
+.h5m-product .h5m-lasso-vertex {
+  fill: #fff;
+  stroke: #7f7f7f;
+  stroke-width: 1px;
+}
+
+/* components/icons/animatedLoaderCircle */
+@keyframes h5m-rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+.h5m-product .h5m-animate-rotate {
+  animation: 0.75s h5m-rotate linear infinite;
+  transform-origin: bottom right;
+  transform-box: fill-box;
+}
+
+/* Hovered cell reveals its toolbar (mirrors .ry4-rG_cell-base:hover .show-on-hover). */
+.h5m-product .ry4-rG_cell-base.is-hover .show-on-hover {
+  opacity: 1;
+}
+
+/* Focused CodeMirror caret (CodeMirror shows .cm-cursor only while focused). */
+.h5m-product .h5m-caret {
+  display: inline-block;
+  width: 0;
+  height: 1.2em;
+  margin-left: -0.6px;
+  vertical-align: text-bottom;
+  border-left: 1.2px solid black;
+  animation: h5m-blink 1.2s steps(1) infinite;
+}
+@keyframes h5m-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Design tweak (not in the console yet): the color-by hover ring uses
+   primary-100, which barely shows against white — one step darker. */
+.h5m-product .Hm7vBW_color-by-button:not(#Hm7vBW_\ ):not(.Hm7vBW_active):hover {
+  box-shadow: inset 0px 0px 0px 0.5px var(--color-primary-200);
+}
+
+/* Design tweak: a slimmer color scale (console: 12px bar, 18px handles). */
+.h5m-product .t5pooa_color-scale-gradient {
+  display: block;
+  height: 6px;
+  border-radius: 3px;
+}
+.h5m-product .t5pooa_clamp-handle {
+  height: 12px;
+  width: 5px;
+}
+
+/* Draggable Annotate panel (replica addition): drag by the header. */
+.h5m-product .h5m-drag-handle {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+.h5m-product .h5m-drag-handle:active {
+  cursor: grabbing;
+}
+.h5m-product .h5m-drag-handle button {
+  cursor: pointer;
+}
+
+/* Text inputs match the Select's 27px height (20px line) wherever they sit
+   together: the Annotate panel and the dropdown forms (Create obs, Filter, Rename…). */
+.h5m-product .LlHlKq_content .RUvsbq_input,
+.h5m-product .Hm7vBW_dropdown-edit-container:not(.h5m-settings) .RUvsbq_input {
+  line-height: 20px;
+}
+/* (Not the plot settings menu: its fields are the sidebar image controls' drag fields, with no
+   Select beside them, so they keep those fields' height.) */
+
+/* Full screen viewer (header maximize button): fills the window over a scrim. */
+.h5m-product .Hm7vBW_container.h5m-fullscreen {
+  position: fixed;
+  inset: var(--margin-goldilocks);
+  z-index: 1000;
+  aspect-ratio: auto !important;
+  width: auto !important;
+  max-width: none !important;
+  height: auto !important;
+  box-shadow: var(--box-shadow-medium-generic);
+  animation: h5m-fullscreen-in 0.22s ease-out;
+}
+@keyframes h5m-fullscreen-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+}
+.h5m-fullscreen-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(16, 20, 38, 0.48);
+  backdrop-filter: blur(2px);
+}
+
+/* Plot toolbar (replica design tweak): replaces the Plotly modebar with the
+   console's tiny link Buttons + lucide icons on a plot-overlay surface. */
+.h5m-product .h5m-plot-toolbar {
+  align-items: center;
+  padding: 2px;
+  gap: 2px;
+}
+.h5m-product .h5m-plot-toolbar-group {
+  display: flex;
+  gap: 2px;
+}
+.h5m-product .h5m-plot-toolbar-divider {
+  width: 0.5px;
+  align-self: stretch;
+  margin: 4px 2px;
+  background: var(--color-light-neutral-trans-84);
+}
+.h5m-product .h5m-plot-toolbar .lpFpfW_button {
+  position: relative;
+}
+.h5m-product .h5m-plot-toolbar .lucide {
+  position: relative;
+  z-index: 1;
+}
+/* The active tool's fill is a shared pill that springs between tools. */
+.h5m-product .h5m-plot-toolbar .lpFpfW_button.lpFpfW_link.h5m-tool-active.lpFpfW_pressed {
+  background: none;
+}
+.h5m-product .h5m-tool-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--accent-selected-bg);
+}
+
+/* Histogram filter edges (replica addition): a draggable line at each bound. */
+.h5m-product .h5m-filter-line {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 9px;
+  margin-left: -4.5px;
+  cursor: ew-resize;
+  touch-action: none;
+  z-index: 1;
+}
+/* Keep histogram/color-scale overlays in their own stacking context so they
+   scroll under the sticky section and row headers. */
+.h5m-product .Hm7vBW_numeric-stats {
+  isolation: isolate;
+}
+.h5m-product .h5m-filter-line::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--accent-bg);
+  transition: width 0.12s, left 0.12s;
+}
+.h5m-product .h5m-filter-line::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: -2px;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent-bg);
+  box-shadow: 0 0 0 1.5px var(--bg-surface);
+}
+.h5m-product .h5m-filter-line:hover::before,
+.h5m-product .h5m-filter-line.is-active::before {
+  left: 3.5px;
+  width: 2px;
+}
+
+/* Plot settings menu: title row with an inline Reset, fields below. */
+.h5m-product .h5m-settings {
+  width: 240px;
+  box-sizing: border-box;
+  padding: var(--margin-xxs) var(--margin-xs) var(--margin-xs);
+  gap: var(--margin-xxs);
+}
+.h5m-product .h5m-settings-header {
+  justify-content: space-between;
+  min-height: 24px;
+}
+/* Same treatment as the sidebar's section headers (Continuous Observations, etc.). */
+.h5m-product .h5m-settings-title {
+  color: var(--fg-muted);
+}
+.h5m-product .h5m-settings-header .lpFpfW_button {
+  margin-right: calc(-1 * var(--margin-xxs));
+}
+.h5m-product .h5m-settings-header .lpFpfW_button:disabled {
+  visibility: hidden;
+}
+.h5m-product .h5m-nowrap {
+  white-space: nowrap;
+}
+.h5m-product .h5m-ellipsis {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+/* Image row thumbnail + hover preview (replica addition). */
+.h5m-product .h5m-image-thumb {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-right: calc(var(--margin-xxxs) * -1);
+  border-radius: 4px;
+  overflow: hidden;
+  box-sizing: border-box;
+  /* Same frame as the category color swatches (TlDZza_color-dot). */
+  border: 0.5px solid var(--border-color-strong);
+  box-shadow: var(--box-shadow-button-primary);
+  background-color: var(--bg-hover);
+  cursor: zoom-in;
+  transition: opacity 0.15s, filter 0.15s;
+}
+.h5m-product .h5m-image-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.h5m-product .h5m-image-thumb.is-hidden {
+  opacity: 0.4;
+  filter: grayscale(1);
+  border-color: var(--border-color-subtle);
+  box-shadow: none;
+}
+.h5m-product .h5m-image-preview {
+  width: 216px;
+  padding: var(--margin-xxs);
+  box-sizing: border-box;
+  pointer-events: none;
+  transform-origin: top left;
+}
+.h5m-product .h5m-image-preview-frame {
+  height: 168px;
+  border-radius: var(--border-radius-small);
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 0.5px solid var(--border-color-strong);
+  box-shadow: var(--box-shadow-button-primary);
+  background-color: var(--bg-hover);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.h5m-product .h5m-image-preview-frame img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.h5m-product .h5m-image-preview-caption {
+  display: flex;
+  gap: var(--margin-xxs);
+  justify-content: space-between;
+  padding: var(--margin-xxs) 2px 0;
+  color: var(--fg-default);
+}
+
+/* Select menu: icons at text size (the global .lucide rule is 120%), and a
+   separator under the "New …" create row. */
+.h5m-product .h5mj-iconContainer-177 .lucide:not(#h5m\ ),
+.h5m-product .h5mj-iconContainer-177 .icon:not(#h5m\ ) {
+  font-size: 100%;
+}
+.h5m-product .h5mj-pickerRow-178.h5m-picker-divider {
+  margin-bottom: 4px;
+  padding-bottom: 5px;
+  border-bottom: var(--border-solid-light);
+}
+
+/* "Cells added" toast: a plot-overlay chip (same surface as the cell count and
+   the Annotate panel), in the bottom-right corner opposite the cell count. */
+.h5m-product .h5m-toast-viewport {
+  position: absolute;
+  right: var(--margin-xxs);
+  bottom: var(--margin-xxs);
+  z-index: 20;
+  max-width: calc(100% - 2 * var(--margin-xxs));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+.h5m-product .h5m-toast {
+  pointer-events: auto;
+  list-style: none;
+  transform-origin: bottom right;
+}
+.h5m-product .h5m-toast-pill {
+  display: flex;
+  align-items: center;
+  gap: var(--margin-fxxs);
+  padding: var(--margin-xxs) var(--margin-xs) var(--margin-xxs) var(--margin-fxxs);
+  border: var(--border-thin-dark);
+  border-radius: var(--border-radius-small);
+  background-color: color-mix(in srgb, var(--bg-surface) 92%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--box-shadow-low);
+  color: var(--fg-default);
+  font: inherit;
+  font-size: var(--font-size-detail);
+  line-height: var(--line-height-body);
+  letter-spacing: var(--letter-spacing-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.h5m-product button.h5m-toast-pill:hover {
+  background-color: var(--accent-subtle-bg);
+}
+.h5m-product .h5m-toast-pill code {
+  font-family: Roboto Mono, monospace;
+  font-size: 11px;
+  color: var(--accent-fg);
+}
+.h5m-product .h5m-toast-pill b {
+  color: var(--fg-strong);
+  font-weight: inherit;
+}
+.h5m-product .h5m-toast-icon {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  height: 14px;
+  border-radius: var(--border-radius-circle, 50%);
+  background: var(--accent-bg);
+  color: var(--fg-inverse);
+}
+.h5m-product .h5m-toast-icon .lucide:not(#h5m\ ) {
+  font-size: 9px;
+  stroke-width: 3.5px;
+}
+.h5m-product .h5m-toast-swatch {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin: 0 4px 0 2px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 0.5px var(--border-color-strong);
+}
+
+/* Row the toast's "Show" scrolls to: a brief accent wash. */
+@keyframes h5m-flash {
+  0%, 35% { background-color: var(--accent-selected-bg); }
+  100% { background-color: transparent; }
+}
+.h5m-product .h5m-flash {
+  animation: h5m-flash 1.6s ease-out;
+  border-radius: var(--border-radius-small);
+}
+
+/* Sidebar scrolling vs. the OS scrollbar setting:
+   - "Always show" (classic) scrollbars take layout width. Reserve that gutter
+     permanently so rows don't reflow when a section expands into scrolling,
+     and the bar sits beside the swatches/buttons instead of on them.
+   - Overlay ("when scrolling") scrollbars have no gutter; the 12px row inset
+     already clears the thin overlay thumb.
+   `thin` keeps the classic gutter narrow (~11px instead of ~15px). */
+.h5m-product .Hm7vBW_scroll-container {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+}
+
+/* Console Tooltip ("sm"): --bg-inverse surface, detail type, 4px arrow. */
+.h5m-product .h5m-tooltip {
+  position: fixed;
+  z-index: 2000;
+  pointer-events: none;
+  filter: drop-shadow(0px 4px 12px rgba(0, 0, 0, 0.25));
+  animation: h5m-tip-in 0.3s ease forwards;
+}
+.h5m-product .h5m-tooltip.is-below {
+  transform: translateX(-50%);
+}
+.h5m-product .h5m-tooltip.is-above {
+  transform: translate(-50%, -100%);
+}
+.h5m-product .h5m-tooltip-body {
+  display: flex;
+  align-items: center;
+  gap: var(--margin-xs);
+  max-width: 45ch;
+  padding: var(--margin-xxs) var(--margin-xs);
+  border-radius: var(--border-radius-large);
+  background: var(--bg-inverse);
+  color: var(--fg-inverse);
+  white-space: nowrap;
+}
+.h5m-product .h5m-tooltip::before {
+  content: "";
+  position: absolute;
+  /* On the button even when the tooltip is nudged in from a window edge (Tooltips). */
+  left: calc(50% - var(--tip-shift, 0px));
+  width: 8px;
+  height: 8px;
+  margin-left: -4px;
+  background: var(--bg-inverse);
+  transform: rotate(45deg);
+}
+.h5m-product .h5m-tooltip.is-below::before {
+  top: -3px;
+}
+.h5m-product .h5m-tooltip.is-above::before {
+  bottom: -3px;
+}
+@keyframes h5m-tip-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Shortcut key caps inside the tooltip. */
+.h5m-product .h5m-kbd-group {
+  display: inline-flex;
+  gap: 2px;
+}
+.h5m-product .h5m-kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  box-sizing: border-box;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255, 0.1);
+  color: var(--color-light-neutral-trans-72);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1;
+}
+
+/* Active "average of genes" filters under the Genes of Interest header. */
+.h5m-product .h5m-goi-filters {
+  display: flex;
+  flex-direction: column;
+  padding: 0 var(--margin-tiny) var(--margin-xxs) var(--margin-tiny);
+}
+.h5m-product .h5m-goi-filters .Hm7vBW_active-filter {
+  padding-top: 0;
+}
+.h5m-product .h5m-goi-filters .lpFpfW_button {
+  margin-left: auto;
+}
+
+/* Warm tooltips: no fade, glide to the next button. */
+.h5m-product .h5m-tooltip.is-instant {
+  animation: none;
+  opacity: 1;
+  transition: left 0.12s ease-out, top 0.12s ease-out;
+}
+
+/* Icons default to the surrounding text size (the console's global .icon/.lucide
+   rule is 120%). Components that size icons explicitly still win. */
+.h5m-product :not(#\ ).icon,
+.h5m-product :not(#\ ).lucide {
+  font-size: 100%;
+}
+
+/* Notebook cell whose logs are the last thing in it: no divider under the logs
+   (it would double up with the cell's own bottom border). Code with nothing
+   under it keeps the console's divider. */
+.h5m-product .ry4-rG_code-editor-container.h5m-logs-last {
+  border-bottom: none;
+}
+
+/*
+ * Fonts: the portfolio loads Inter once via next/font and exposes it as --font-inter
+ * (src/app/layout.tsx). Point the replica at that instead of the console's "Inter Variable".
+ */
+:root {
+  --h5m-sans: var(--font-inter), system-ui, sans-serif;
+}
+.h5m-product {
+  font-family: var(--h5m-sans);
+  /* The console sizes everything in em off a 16px root; the portfolio's body is 14px. */
+  font-size: 16px;
+}
+
+/* Notebook code and logs: 13px (the editor otherwise inherits the 16px root), so the
+   longest line in the replica's cells fits the 880px cell without being cut off. */
+.h5m-product .ry4-rG_code-editor-container {
+  font-size: 13px;
+}
+
+/*
+ * Notebook cells on a tinted page band: in the console they sit on a white page, so
+ * the cell box itself is transparent (its 84px min-height showed white) and the
+ * outputs row under it paints the page color. Give the box its own surface, clipped
+ * to the rounded border, and let the outputs row show the band behind it.
+ */
+.h5m-product .ry4-rG_cell-container {
+  background: var(--bg-surface);
+  overflow: clip;
+}
+.h5m-product .vUnnaG_cell-out-bottom {
+  background-color: transparent;
+}
+
+/* Touch screens (the h5ad page): the whole widget shows but takes no input, so one finger
+   scrolls the page and a pinch zooms the screen, wherever it lands. */
+.h5m-product .Hm7vBW_container.h5m-touch-inert {
+  pointer-events: none;
+  touch-action: auto;
+}

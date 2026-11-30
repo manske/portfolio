@@ -1,3 +1,5 @@
+import NextLink from "next/link";
+
 import { Dribble } from "../icons/dribbble";
 import { GitHub } from "../icons/github";
 import { TikTok } from "../icons/tiktok";
@@ -9,9 +11,10 @@ export const Footer = () => {
     <div className="footer__outer__container">
       <div className="container footer__container container-mw-xl">
         <div>
-          <a className="logo__name" href="/">
+          {/* A client-side link: a full reload would redraw the logo at rest and replay its hover. */}
+          <NextLink className="logo__name" href="/">
             <Logo className="logo" />
-          </a>
+          </NextLink>
         </div>
         <div className="footer__row">
           <div className="footer__icons">

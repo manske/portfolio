@@ -1,0 +1,259 @@
+/* The Overall page at 1100px, from the site's classes: max-w-[1100px] px-8 pt-6, gray-900 text. */
+
+.screen {
+  overflow: hidden;
+  background: #fff;
+}
+.fit {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+}
+/* Reduced motion: no loop; the visitor scrolls the page themselves. */
+.manual {
+  overflow-y: auto;
+}
+
+.scaler {
+  transform-origin: 0 0;
+}
+/* The site's type: Iowan Old Style BT for body (old-style figures), the Pro titling cut for
+   headings. From the benchmarks.bio Adobe Fonts kit (ziw2egw), with the site's fallbacks. */
+.page {
+  position: relative;
+  color: #111827;
+  background: #fff;
+  font-family: "iowan-old-style-bt", Georgia, Cambria, Times, serif;
+  font-feature-settings: "kern" 1, "liga" 1, "onum" 1;
+  -webkit-font-smoothing: antialiased;
+}
+.h1,
+.h2,
+.wordmark {
+  font-family: "iowan-old-style-bt-pro", "iowan-old-style-bt", Georgia, serif;
+}
+
+.masthead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 50px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+.wordmark {
+  font-size: 16px;
+  color: #4b5563;
+}
+.wordmark b {
+  color: #111827;
+  font-weight: 700;
+}
+.menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  color: #4b5563;
+}
+/* The site's chevron: lucide chevron-down at w-3 h-3, centred on the text. */
+.icon {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+}
+
+/* The site's main column: max-w-[1100px] mx-auto px-8 pt-6. */
+.main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 32px 0;
+}
+
+.h1 {
+  margin: 0 0 12px;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
+}
+
+.intro {
+  max-width: 720px;
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 22px;
+  color: #111827;
+}
+
+.tabs {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  height: 28px;
+  font-size: 11px;
+  line-height: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.tab,
+.tabOn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 4px;
+  color: #9ca3af;
+}
+.tabOn {
+  color: #030712;
+}
+.tabLine {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: #030712;
+}
+.pipe {
+  padding-bottom: 4px;
+  color: #d1d5db;
+}
+.new {
+  position: relative;
+  top: -2px;
+  padding: 1px 4px;
+  border-radius: 999px;
+  background: #e5e7eb;
+  color: #4b5563;
+  font-size: 8px;
+  font-style: normal;
+}
+.version {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  padding: 3px 10px;
+  border: 1px solid #111827;
+  border-radius: 999px;
+  color: #111827;
+  font-size: 11px;
+  line-height: 16px;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.h2 {
+  margin: 12px 0 6px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: #030712;
+}
+.desc {
+  max-width: 720px;
+  margin: 0 0 13px;
+  font-size: 13px;
+  line-height: 20px;
+  color: #4b5563;
+}
+
+/* Filter and assessment labels are the site's code face (Fira Code, 10px, gray-600). */
+.filters {
+  font-size: 10px;
+  color: #4b5563;
+}
+.rule {
+  display: block;
+  height: 1px;
+  background: #f3f4f6;
+}
+.filterRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  line-height: 12.5px;
+}
+.chev {
+  display: inline-flex;
+  color: #6b7280;
+}
+.assessRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+}
+.muted {
+  min-width: 76px;
+  line-height: 22px;
+  color: #4b5563;
+}
+.pill,
+.pillOn {
+  display: inline-block;
+  padding: 5px 10px;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  line-height: 10px;
+  color: #374151;
+}
+.pillOn {
+  border-color: #111827;
+  color: #111827;
+}
+.count {
+  color: #9ca3af;
+}
+.learn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+  font-family: "iowan-old-style-bt", Georgia, serif;
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+.toggles {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 24px 0 13px;
+  font-size: 11px;
+}
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+}
+.seg,
+.segOn {
+  padding: 4px 14px;
+  border-radius: 6px;
+  color: #4b5563;
+}
+.segOn {
+  background: #f3f4f6;
+  color: #111827;
+}
+.harness {
+  color: #4b5563;
+}
+.harness u {
+  color: #111827;
+  text-decoration: none;
+  border-bottom: 1px solid #111827;
+  padding-bottom: 2px;
+}
+
+.chart {
+  position: relative;
+}

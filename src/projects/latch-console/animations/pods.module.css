@@ -1,0 +1,140 @@
+/* Motion for the Pods → JupyterLab animation (animations/PodsAnimation.tsx). Two shared curves:
+   ease-out for things entering, ease-in-out for the cursor moving across the screen. The card's
+   own state changes (dot colour, status text, buttons) swap instantly, as in the console; the
+   progress ring fills with the console's own stroke transition (pods.module.css .progress). */
+
+.frame {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- clicks: a short press on the button under the pointer --------------------------------- */
+.frame :global(#start-pod-pod-0),
+.frame :global(#pod-0) [data-v="pod-apps"] a {
+  transition:
+    color 0.2s ease,
+    border 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 160ms var(--ease-out);
+}
+.frame[data-press="start"] :global(#start-pod-pod-0),
+.frame[data-press="jupyter"] :global(#pod-0) [data-v="pod-apps"] a {
+  transform: scale(0.97);
+}
+
+/* --- JupyterLab: opens in a new tab, so it comes up over the whole frame -------------------- */
+.layerJupyter {
+  position: absolute;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  opacity: 0;
+  transform: scale(0.985);
+  pointer-events: none;
+  /* Leaving (the loop's reset): fade only, then settle back once invisible. */
+  transition:
+    opacity 400ms ease,
+    transform 0s linear 400ms;
+}
+.layerJupyter[data-on="true"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 280ms var(--ease-out),
+    transform 420ms var(--ease-out);
+}
+.layerJupyter > * {
+  flex: 1;
+  min-width: 0;
+}
+
+/* --- tooltip: components/tooltip, dark flavour, size sm, placed below its button ---------- */
+.tipAnchor {
+  position: absolute;
+  z-index: 1000;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+.tip {
+  position: relative;
+  filter: drop-shadow(0px 4px 12px rgba(0, 0, 0, 0.25));
+  /* the console's fadeIn: .3s ease, from 4px below */
+  animation: tipIn 0.3s ease both;
+}
+@keyframes tipIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.tipArrow {
+  position: absolute;
+  top: -6px;
+  left: calc(50% - 6px);
+  width: 12px;
+  height: 12px;
+  background: var(--bg-inverse);
+  transform: rotate(45deg);
+}
+.tipBody {
+  composes: fontDetail from "../vendor/css/theme.module.css";
+  position: relative;
+  display: flex;
+  max-width: 45ch;
+  width: fit-content;
+  padding: 4px 8px;
+  border-radius: var(--border-radius-large);
+  background: var(--bg-inverse);
+  color: var(--fg-inverse);
+  white-space: nowrap;
+}
+.tipBody > p {
+  max-width: 100%;
+  margin: 0;
+  overflow-wrap: break-word;
+}
+
+/* --- cursor ------------------------------------------------------------------------------- */
+.cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 10000;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 200ms ease-out,
+    transform 650ms var(--ease-in-out);
+}
+.cursor[data-shown="true"] {
+  opacity: 1;
+}
+.cursor svg {
+  display: block;
+  transform-origin: 2px 1px;
+  transition: transform 90ms ease-out;
+}
+.cursor[data-pressed="true"] svg {
+  transform: scale(0.86);
+}
+
+/* Reduced motion: no loop; the frame rests on JupyterLab (see PodsAnimation). */
+@media (prefers-reduced-motion: reduce) {
+  .layerJupyter,
+  .cursor,
+  .frame :global(#start-pod-pod-0),
+  .frame :global(#pod-0) [data-v="pod-apps"] a {
+    transition: none !important;
+  }
+  .tip {
+    animation: none !important;
+  }
+}

@@ -30,17 +30,16 @@ export default function Page() {
             <h3>Recompressor compresses images really well. </h3>
             <hr className="tick" />
             <p>
-              Primarily a content marketing site, its purpose is to have people
-              use it and discover our main image processing products through it.
-              I wanted to keep the design of the tool itself very clean and
-              simple, but catch user&apos;s attention through well crafted
-              micro-interactions.{" "}
+              Recompressor is mainly a content marketing site. People use the
+              tool, and through it they find our main image processing
+              products. I wanted the design of the tool to be very clean and
+              simple, and I used well-crafted micro-interactions to get the
+              attention of users.
             </p>
             <p>
-              My role was as the designer, but I would mockup elements of the UI
-              in CodePen to be referenced by the developer. Check out the live
-              site design{" "}
-              <Link href="https://recompressor.com" target="_blank">
+              I was the designer. I also made mockups of parts of the UI in CodePen,
+              for the developer to use as a reference. See the live site design{" "}
+              <Link href="https://recompressor.com" target="_blank" inline>
                 here
               </Link>
               .
@@ -75,9 +74,9 @@ export default function Page() {
           <div className="col col-md-6 offset-lg-1">
             <h2>Site Design </h2>
             <p>
-              Clean and simple, the design for Recompressor is meant to set it
-              apart from the cluttered and busy image compressors that already
-              existed.{" "}
+              The design of Recompressor is clean and simple, so that it is
+              different from the cluttered and busy image compressors that
+              already existed.
             </p>
           </div>
         </div>

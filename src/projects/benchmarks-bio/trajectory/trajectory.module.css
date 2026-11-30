@@ -1,0 +1,139 @@
+/* The site's eval card and trajectory preview box (light theme): rounded-lg border gray-200 card,
+   rounded-md border gray-100 bg gray-50/70 tree box, gray-200 bordered tooltip with shadow-lg. */
+
+.card {
+  --serif: "iowan-old-style-bt", "Iowan Old Style", Georgia, Cambria, "Times New Roman", serif;
+  --mono: var(--bb-mono), "JetBrains Mono", "SFMono-Regular", Menlo, Consolas, monospace;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+  padding: 16px;
+  color: #111827;
+  -webkit-font-smoothing: antialiased;
+}
+@media (min-width: 640px) {
+  .card {
+    padding: 20px;
+  }
+}
+
+.cardHead {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.evalTitle {
+  font-family: var(--serif);
+  font-size: 16px;
+  line-height: 1.3;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tag {
+  border: 1px solid #e5e7eb;
+  border-radius: 2px;
+  padding: 2px 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  line-height: 14px;
+  color: #4b5563;
+}
+
+.treeBox {
+  position: relative;
+  margin-top: 12px;
+  border: 1px solid #f3f4f6;
+  border-radius: 6px;
+  background: rgb(249 250 251 / 0.7);
+  padding: 8px;
+}
+
+.tip {
+  position: absolute;
+  z-index: 40;
+  width: min(22rem, calc(100vw - 2rem));
+  pointer-events: none;
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  color: #111827;
+  box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  font-size: 11px;
+  line-height: 15px;
+}
+.tipHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tipModel {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--mono);
+  font-weight: 600;
+}
+/* The portfolio's global img rules would stretch the mark; pin it to the site's 12px. */
+.tipModel img {
+  width: 12px;
+  height: 12px;
+  max-width: none;
+  flex-shrink: 0;
+}
+.pillPass,
+.pillFail {
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid;
+  padding: 2px 8px;
+  font-family: var(--mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.pillPass {
+  border-color: #a7f3d0;
+  background: #ecfdf5;
+  color: #047857;
+}
+.pillFail {
+  border-color: #fecaca;
+  background: #fef2f2;
+  color: #b91c1c;
+}
+.tipMeta {
+  margin-top: 2px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: #6b7280;
+}
+.tipBody {
+  margin: 6px 0 0;
+  font-family: var(--serif);
+  font-size: 11px;
+  line-height: 1.45;
+  color: #374151;
+}
+.tipStage {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Portfolio: on phones the 980-wide tree would shrink to unreadable; keep it legible and let it
+   scroll sideways instead. */
+@media (max-width: 639px) {
+  .scroller {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .scroller > svg {
+    min-width: 640px;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "modules": [
+    "pages/WorkflowParams/index.module.css",
+    "components/schema/index.module.css",
+    "components/button/splitAction/index.module.css",
+    "components/markdownViewer/index.module.css",
+    "components/dropdown/index.module.css",
+    "components/formInput/index.module.css",
+    "components/sidebar/index.module.css",
+    "components/jellybean/index.module.css"
+  ],
+  "files": []
+}

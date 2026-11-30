@@ -1,0 +1,259 @@
+/* The console's Pods page styles, recreated from its legacy JSS (createUseStyles) with exact
+   values: pages/Apps/index.tsx, components/podGroup, components/appCard and
+   components/appCard/podControls. Theme constants resolved from src/theme.tsx:
+   margin.xxxs 2, xxs 4, fucked_xxs 6, xs 8, small 16, large 64; borderRadii.large 6px,
+   inner.large 5px; iconSizes 12/18px. Typography roles compose the vendored theme.module.css. */
+
+/* pages/Apps */
+.container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+
+.work-area {
+  flex-grow: 1;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.content-area {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  /* Same gutter as the PageNavbar above. */
+  padding: 0 var(--page-gutter);
+  padding-bottom: var(--margin-large);
+  overflow: auto;
+}
+
+.header {
+  display: flex;
+  padding: 6px 0;
+  padding-bottom: 16px;
+  gap: 6px;
+}
+
+/* components/podGroup (the ungrouped group) */
+.group-container {
+  border: 1px solid transparent;
+}
+
+.group {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  padding: 16px 0;
+}
+
+/* components/tooltip wrapper (container + center/top) */
+.tip {
+  display: flex;
+  align-items: center;
+  transition: color 0.2s;
+}
+.tip-top {
+  align-items: flex-start;
+}
+
+/* components/appCard */
+.button-container:not(#\20) {
+  max-width: 360px;
+  padding: 0;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  border-radius: 6px;
+  border: 1px solid var(--border-color-default);
+  transition:
+    border 0.2s ease-out,
+    box-shadow 0.2s ease-out;
+}
+/* theme.palette.boxShadows.generic.low */
+.button-container.selected:not(#\20) {
+  box-shadow: 0px 4px 8px rgba(122, 134, 154, 0.14);
+  border-color: var(--border-color-focus);
+}
+.button-container:not(#\20):hover {
+  box-shadow: 0px 4px 8px rgba(122, 134, 154, 0.14);
+}
+
+.card {
+  display: flex;
+  padding: 8px;
+  max-width: 360px;
+  gap: 8px;
+  flex: 1 1 auto;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.circle {
+  height: 0.5em;
+  width: 0.5em;
+  border-radius: 0.25em;
+  flex-shrink: 0;
+}
+.selected {
+}
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fill {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.row-space-between {
+  display: flex;
+  justify-content: space-between;
+  flex: 1 1 auto;
+  gap: 8px;
+}
+.button-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.display-name {
+  composes: fontBodyLg from "../../vendor/css/theme.module.css";
+  text-align: left;
+  color: var(--fg-strong);
+  max-width: 100%;
+  overflow: hidden;
+  display: block;
+  position: relative;
+}
+.display-name::after {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  /* Fades the name into the card surface in either theme. */
+  background: linear-gradient(90deg, transparent 0%, var(--bg-surface) 93.75%);
+  z-index: 2;
+}
+
+.bottom-row-container {
+  display: flex;
+  padding: 4px 8px;
+  border-top: 1px solid var(--border-color-default);
+  background: var(--bg-subtle);
+  border-bottom-left-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+.compute-info-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.compute-info-row-item {
+  composes: fontDetail from "../../vendor/css/theme.module.css";
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  color: var(--fg-muted);
+}
+.compute-info-row-item :global(.icon) {
+  font-size: 12px;
+}
+
+.dropdown-container {
+  position: relative;
+}
+
+.status-bar-stopped {
+  background-color: var(--neutral-border);
+}
+.status-bar-running {
+  background-color: var(--success-solid);
+}
+.status-bar-starting {
+  background-color: var(--warning-solid);
+}
+.status-bar-stopping {
+  background-color: var(--fg-subtle);
+}
+.status-bar-error {
+  background-color: var(--danger-solid);
+}
+.status-item {
+  composes: fontDetail from "../../vendor/css/theme.module.css";
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+  color: var(--fg-muted);
+}
+
+.pod-logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--color-light-neutral-00);
+  /* theme.palette.boxShadows.button.primary (legacy JSS palette, not the CSS var). */
+  box-shadow:
+    0px 1px 1px -0.5px rgba(16, 20, 38, 0.08),
+    0px 3px 3px -1.5px rgba(16, 20, 38, 0.08),
+    0px 6px 6px -3px rgba(16, 20, 38, 0.08),
+    inset 0 0 0 1px var(--border-color-default);
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  font-size: 18px;
+}
+.status-container {
+  overflow: hidden;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* components/appCard/podControls */
+.link-list {
+  display: flex;
+  gap: 4px;
+  flex-direction: row;
+  width: 100%;
+}
+.bottom-row-left {
+  composes: fontDetail from "../../vendor/css/theme.module.css";
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 4px;
+}
+
+/* components/progressCircle */
+.progress {
+  fill: none;
+  stroke-linecap: round;
+  stroke-miterlimit: 10;
+  transform: rotate(-90deg) scale(1, -1);
+  transform-origin: center;
+  stroke-dasharray: 56.549;
+  transition: stroke-dashoffset 0.5s linear;
+}
+
+
+/* The animation's pointer (screens/PodsScreen `cards`): the console's :hover looks, for a pointer
+   that isn't real. components/button .button.secondary:hover, and the card's own :hover. */
+.hover:not(#\20) {
+  color: var(--accent-fg);
+  box-shadow:
+    var(--box-shadow-button-hover-ghost),
+    inset 0px 0px 0px var(--button-border-width-hover) var(--border-color-focus);
+}
+.button-container.card-hover:not(#\20) {
+  box-shadow: 0px 4px 8px rgba(122, 134, 154, 0.14);
+}

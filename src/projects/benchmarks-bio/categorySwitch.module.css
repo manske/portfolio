@@ -1,0 +1,95 @@
+/* The site's category row: mono 11px caps, wide tracking, gray-400 tabs, gray-950 active,
+   a gray-300 pipe after Overall, and a 1px underline that slides between tabs (300ms). */
+
+.root {
+  position: relative;
+}
+
+.tabs {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  padding-bottom: 4px;
+}
+
+.tab {
+  appearance: none;
+  border: 0;
+  background: none;
+  padding: 0 0 4px;
+  font: inherit;
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #9ca3af;
+  cursor: pointer;
+  transition: color 160ms ease-out;
+}
+.tab:hover {
+  color: #374151;
+}
+.tabActive,
+.tabActive:hover {
+  color: #030712;
+}
+
+.divider {
+  padding-bottom: 4px;
+  font-size: 11px;
+  color: #d1d5db;
+  user-select: none;
+}
+
+.underline {
+  position: absolute;
+  left: 0;
+  /* Sits under the tab text (the row's own bottom padding is the gap below it). */
+  bottom: 4px;
+  height: 1px;
+  background: #030712;
+  pointer-events: none;
+  transition:
+    transform 300ms cubic-bezier(0.23, 1, 0.32, 1),
+    width 300ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* The benchmark the tab opens on, swapped with a quick fade. */
+.benchmark {
+  margin: 12px 0 16px;
+  min-height: 16px;
+  font-size: 11px;
+  color: #6b7280;
+}
+.benchmarkName {
+  display: inline-block;
+  animation: benchIn 300ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+@keyframes benchIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px);
+  }
+}
+
+/* Long tab rows wrap on phones; the underline can't follow a wrapped row cleanly, so it hides. */
+@media (max-width: 575px) {
+  .underline {
+    display: none;
+  }
+  .tabActive {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+    text-decoration-thickness: 1px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .underline {
+    transition: none;
+  }
+  .benchmarkName {
+    animation: none;
+  }
+}

@@ -1,0 +1,362 @@
+/* The console's legacy JSS styles (createUseStyles) used on the workflow parameters page, copied
+   from the sheets the live console injects (console.latch.bio, 2026-11-10), with rem → px at the
+   console's 14px root. Class names drop JSS's "-0-2-NNN" suffix; a prefix names the source hook
+   where two hooks share a name (`container`). Only the classes the replica renders are kept.
+   Sources: components/paramInput (paramsRow…), components/tooltip (tip*), the select input
+   (styledControl…), components/formInput (form*), the button group (buttonGroup), and
+   components/paramInput/samplesheet (samplesheet…). */
+
+/* --- paramInput: row, header, label, value ------------------------------------------------ */
+.paramsRow {
+  display: flex;
+  flex-direction: column;
+}
+.paramHeader {
+  color: var(--fg-default);
+  display: flex;
+  align-items: center;
+  flex-direction: row;
+  padding-bottom: 4px;
+}
+.paramLabel {
+  color: var(--fg-default);
+  font-size: 14px;
+  line-height: 20.02px;
+  padding-right: 4px;
+  letter-spacing: 0.012em;
+}
+.paramValue {
+  color: var(--fg-muted);
+}
+.paramIcon {
+  padding: 2px;
+}
+.hoverBlue:hover {
+  color: var(--accent-fg);
+}
+
+/* --- tooltip anchor (components/tooltip) ----------------------------------------------------- */
+.tipContainer {
+  width: fit-content;
+  height: 100%;
+  display: flex;
+  transition: color 0.2s;
+}
+.tipTop {
+  align-items: flex-start;
+}
+.tipCenter {
+  align-items: center;
+}
+
+/* --- select (param input wrapper + styled control) ------------------------------------------ */
+.selectWrapper {
+  color: var(--fg-default);
+  width: 100%;
+  display: flex;
+  position: relative;
+  max-width: 640px;
+  flex-direction: column;
+  padding-bottom: 24px;
+}
+.formContainer {
+  gap: 4px;
+  display: flex;
+  flex-grow: 1;
+  min-width: 0px;
+  align-items: flex-start;
+  flex-shrink: 1;
+  flex-direction: column;
+  justify-content: center;
+}
+.formSubContainer {
+  gap: 8px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+.styledControl {
+  font: inherit;
+  color: var(--fg-default);
+  width: 100%;
+  border: 0.5px solid var(--input-border-color);
+  cursor: pointer;
+  outline: none;
+  padding: 5px 12px;
+  font-size: 14px;
+  transition:
+    background 400ms,
+    box-shadow 400ms,
+    border 400ms;
+  font-weight: 300;
+  line-height: 20px;
+  border-radius: var(--border-radius-input);
+  letter-spacing: 0.012em;
+  background-color: var(--input-background-color);
+}
+.md.styledControl {
+  padding: 5px 12px;
+  font-size: 14px;
+  min-height: 32px;
+}
+.styledControl:hover {
+  background-color: var(--bg-surface);
+}
+.buttonContainer {
+  display: flex;
+  position: relative;
+  max-width: 100%;
+  align-items: center;
+}
+.buttonTitle {
+  gap: 6px;
+  display: flex;
+  flex-grow: 1;
+  font-size: inherit;
+  min-width: 0px;
+  align-items: center;
+  flex-shrink: 1;
+  line-height: inherit;
+  text-overflow: ellipsis;
+}
+.chevron {
+  color: var(--fg-muted);
+  margin-left: 8px;
+}
+
+/* --- button group (segmented toggle) -------------------------------------------------------- */
+.buttonGroup {
+  gap: var(--margin-xxxs);
+  display: flex;
+  padding: var(--margin-xxxs);
+  background: var(--bg-surface);
+  box-shadow: inset 0 0 0 0.5px var(--border-color-control);
+  border-radius: var(--border-radius-large);
+}
+
+/* --- samplesheet ---------------------------------------------------------------------------- */
+.samplesheetRowSpan {
+  overflow: hidden;
+  flex-grow: 1;
+  min-height: 1.5em;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.samplesheetRowItem {
+  color: var(--fg-default);
+  display: flex;
+  padding: 8px 12px;
+  overflow: hidden;
+  font-size: 14px;
+  align-items: center;
+  line-height: 1.5em;
+  border-bottom: var(--border-solid-medium);
+  letter-spacing: 0.012em;
+}
+.samplesheetItemButtonContainer {
+  display: flex;
+  padding: 4px;
+  position: sticky;
+  align-items: center;
+  border-bottom: var(--border-solid-medium);
+  justify-content: center;
+}
+.rotateIcon {
+  display: flex;
+  transform: rotate(0deg);
+  transition: transform 0.1s;
+}
+.samplesheetHeaderItem {
+  padding: 8px;
+  font-size: 12.04px;
+  line-height: 1.5em;
+  grid-row-end: span 1;
+  border-bottom: var(--border-solid-medium);
+  letter-spacing: 0.012em;
+  background-color: var(--bg-subtle);
+}
+.samplesheet {
+  display: grid;
+  overflow: auto;
+}
+.wrapper {
+  padding-bottom: 24px;
+}
+.samplesheetContainer {
+  border: var(--border-solid-medium);
+  overflow: hidden;
+  border-radius: 3px;
+}
+.bottomRowControls {
+  display: flex;
+}
+.bottomRowControls:not(.empty) {
+  border-top: var(--border-solid-medium);
+}
+/* Set by the console when the sheet has rows (sic), which drops the top border above the
+   controls. Declared so the class is exported. */
+.empty {
+  --samplesheet-has-rows: 1;
+}
+.rightSideBorder {
+  border-left: var(--border-solid-medium);
+}
+.buttonRow {
+  gap: 4px;
+  display: flex;
+  padding: 4px;
+  align-items: center;
+}
+.buttonRow > p {
+  padding: 0px 8px;
+}
+.pushDown {
+  flex-grow: 1;
+}
+.detail {
+  color: var(--fg-muted);
+  font-size: 12.04px;
+  line-height: 1.5em;
+  letter-spacing: 0.012em;
+}
+.paginationToolbar {
+  gap: 2px;
+  color: var(--fg-muted);
+  display: flex;
+  padding: 2px 4px;
+  align-items: center;
+}
+.pageNumberInput {
+  max-width: 6ch;
+}
+
+/* WORKAROUND (remove once styles/guard.css stops outranking console.css's `* { margin: 0 }`):
+   guard.css reverts `p` at one-element weight, which beats the console's zero-weight universal
+   reset, so a paragraph no class gives a margin gets the browser's 1em. Here that is the
+   samplesheet's "of 1"; live it has none. */
+.detail {
+  margin: 0;
+}
+
+/* Design change from live (Nathan, 2026-11-15): the run row's samplesheet preview reads as a
+   summary ("6 samples · Cortex, Hippocampus, Thalamus") on one line, not a record dump. */
+.sheetPreview {
+  /* inline-block: the cell starts with the console's word joiner (&#8288;), so a block here would
+     drop onto a second line. */
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.sheetPreviewMuted {
+  color: var(--fg-muted);
+}
+
+/* Lets a tooltip-wrapped control span its container (the Add Row bar), inset by the page
+   gutter so it doesn't run into the rail and the window edge, with room above the launch bar. */
+.fullWidth {
+  width: 100%;
+  padding: 0 var(--page-gutter) var(--margin-goldilocks);
+}
+
+/* --- directory param (paramInput/blob, from its createUseStyles + theme.components.input) ----- */
+.blobWrapper {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding-bottom: 24px;
+}
+.blobContainer {
+  display: flex;
+  width: 100%;
+  gap: 4px;
+}
+.blobInput {
+  flex: 1;
+  min-width: 280px;
+  max-width: 640px;
+  width: 100%;
+  resize: vertical;
+  line-height: 20px;
+  letter-spacing: 0.012em;
+  transition: background 400ms ease, box-shadow 400ms ease, border 400ms ease;
+  border: 0.5px solid var(--input-border-color);
+  border-radius: var(--border-radius-input);
+  color: var(--fg-default);
+  outline: none;
+  font: inherit;
+  background-color: var(--input-background-color);
+  padding: 5px 12px;
+  font-size: 14px;
+}
+.blobInput::placeholder {
+  color: var(--color-light-neutral-70);
+}
+
+/* --- states the Workflows animation drives (animations/WorkflowsAnimation.tsx) --------------
+   The static page never renders these; they're the console's own empty and invalid states. */
+
+/* paramInput/samplesheet: the empty sheet's call to action (emptySamplesheetContainer) and the
+   "Required" message under a required sheet with no rows (errorDisplay). */
+.emptySamplesheetContainer {
+  margin: 8px;
+  background-color: var(--accent-subtle-bg);
+  border-radius: 3px;
+  padding: 32px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+  color: var(--accent-fg);
+}
+/* The empty sheet's Import Rows dropdown is portaled live; here it hangs off its button, so the
+   sheet doesn't clip it while it's empty (there's nothing else to clip then). */
+.samplesheetContainer.emptySheet {
+  overflow: visible;
+}
+.emptyOr {
+  margin: 0; /* same guard.css `p` margin workaround as .detail */
+}
+.errorDisplay {
+  color: var(--danger-fg);
+  font-size: 12.04px;
+  line-height: 1.5em;
+  letter-spacing: 0.012em;
+  height: 24px;
+}
+.errorDisplay p {
+  margin: 0;
+  padding-top: 4px;
+}
+.importAnchor {
+  position: relative;
+}
+.importDropdown {
+  top: calc(100% + 4px);
+  left: 0;
+  pointer-events: none;
+}
+/* The row the cursor rests on, styled as the console's dropdown-row hover. */
+.rowHover :global([class*="row-sub-container"]) {
+  background: var(--accent-subtle-bg);
+  color: var(--accent-fg);
+}
+/* The run row's flag cell: the console swaps warn ⇄ ok; stacked so the swap can fade. */
+.flagStack {
+  display: grid;
+}
+.flagStack > * {
+  grid-area: 1 / 1;
+}
+.flagStack > [data-shown="false"],
+.sheetPreview[data-shown="false"],
+.launchWarning[data-shown="false"] {
+  opacity: 0;
+}
+/* The launch button stays where it is when its wrapper exists. */
+.contents {
+  display: contents;
+}

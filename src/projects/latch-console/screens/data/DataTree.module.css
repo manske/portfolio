@@ -1,0 +1,11 @@
+/* Hand-written design changes for the Data tree (the row styles themselves are generated from the
+   console by scripts/sync-console-styles.mjs, so they aren't edited). */
+
+/* Design change (Nathan, 2026-11-29): a parent of the selection one step darker than the
+   console's accent-subtle-bg (primary-50), with its text in the link blue (as the Registry
+   tree's selected table), so the path to the selected file reads. An id-weight :not sits over
+   the generated `.container.selected`, whatever the sheets' order. */
+.parentSelected:not(#\20) {
+  background: var(--color-primary-100);
+  color: var(--fg-link-hover);
+}

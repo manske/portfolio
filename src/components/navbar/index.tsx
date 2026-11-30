@@ -1,3 +1,4 @@
+import NextLink from "next/link";
 import React from "react";
 import { Logo } from "../logo";
 import { Link } from "../link";
@@ -7,7 +8,8 @@ export const Navbar = () => {
     <div className="nav__container">
       <nav className="container container-mw-xl">
         <div>
-          <a className="logo__name" href="/">
+          {/* A client-side link: a full reload would redraw the logo at rest and replay its hover. */}
+          <NextLink className="logo__name" href="/">
             <Logo className="logo" />
             <span
               style={{
@@ -19,7 +21,7 @@ export const Navbar = () => {
             >
               Nathan Manske
             </span>
-          </a>
+          </NextLink>
         </div>
         <div>
           <ul className="nav__links">

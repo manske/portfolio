@@ -1,0 +1,246 @@
+/* Registry → Workflows (animations/connections/RegistryWorkflowsAnimation.tsx): the console's
+   Registry picker over the workflow launch form. Two shared curves: ease-out for things entering,
+   ease-in-out for the cursor moving across the screen. The rows arriving in the samplesheet
+   (clip + slide) run on the Web Animations API in the component; the rest is here. The picker's
+   JSS (catalogSampleSelectModal, catalogParamInputModal, catalogTableGrid uneditableData) and
+   the columnMatcher CSS module are copied from the console source. */
+
+.frame {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+/* --- the Workflows page (its screen's data-anim hooks, as in the Workflows animation) ---------- */
+.frame [data-anim="page"] {
+  transition: opacity 400ms ease;
+}
+.frame[data-fading="true"] [data-anim="page"] {
+  opacity: 0;
+  transition: opacity 300ms ease-out;
+}
+.frame [data-anim="import-dropdown"] {
+  transition: opacity 120ms ease-out;
+}
+.frame[data-press-row="true"] [data-anim="from-registry"] {
+  transform: scale(0.97);
+}
+/* The errors clear as the rows land (exits are quick); the run row's summary comes in. */
+.frame [data-anim="flag"],
+.frame [data-anim="launch-warning"],
+.frame [data-anim="sheet-preview"] {
+  transition: opacity 150ms ease-out;
+}
+.frame [data-anim="flag"][data-shown="true"],
+.frame [data-anim="sheet-preview"][data-shown="true"] {
+  transition: opacity 260ms var(--ease-out) 80ms;
+}
+
+/* --- the picker's scrim and dialogs (components/newModal) ------------------------------------ */
+/* Over the whole frame (the console's modals sit over the nav too). */
+.overlay.overlay {
+  position: absolute;
+  z-index: 9000;
+  transition: opacity 200ms var(--ease-out);
+}
+.overlay[data-open="false"] {
+  opacity: 0;
+  transition: opacity 150ms ease-out;
+}
+/* Opening: the dialog settles from a hair smaller. */
+.dialog {
+  transition: transform 220ms var(--ease-out);
+}
+.overlay[data-open="false"] .dialog {
+  transform: scale(0.97);
+  transition: transform 150ms ease-out;
+}
+/* The console swaps one step's modal for the next instantly; here, a short crossfade in place. */
+.recordsModal,
+.matchModal {
+  position: absolute;
+  inset: 0;
+  transition: opacity 180ms var(--ease-out);
+}
+.recordsModal[data-shown="false"],
+.matchModal[data-shown="false"] {
+  opacity: 0;
+  transition: opacity 120ms ease-out;
+}
+/* Only the open dialog sits on top (both are display-only). */
+.recordsModal[data-shown="false"],
+.matchModal[data-shown="false"] {
+  z-index: 0;
+}
+.recordsModal[data-shown="true"],
+.matchModal[data-shown="true"] {
+  z-index: 1;
+}
+
+/* catalogSampleSelectModal: modal { width: fit-content; min-width: 50%; padding: goldilocks;
+   flex column; overflow auto }, modalVert { height: 90vh }. The grid is wider than the window,
+   so the modal fills it (less its padding); 90vh is taken of the 800px frame. */
+.recordsModal.recordsModal {
+  width: 100%;
+  min-width: 50%;
+  padding: var(--margin-goldilocks);
+  overflow: hidden;
+}
+.recordsVert.recordsVert {
+  height: 720px;
+}
+
+/* catalogParamInputModal (Match Columns): modal { width: fit-content; padding: goldilocks },
+   modalVert { height: 60%; min-height: 280px }. Centred, sized to its matcher. */
+.matchModal.matchModal {
+  width: 100%;
+  padding: var(--margin-goldilocks);
+  align-items: center;
+}
+.matchVert.matchVert {
+  height: 60%;
+  min-height: 280px;
+}
+
+/* Design change from live (Nathan, 2026-11-15): modal titles at the regular weight, not 500. */
+.title.title {
+  font-weight: var(--font-weight-regular);
+}
+
+/* catalogSampleSelectModal topBar / filterBar. */
+.topBar {
+  padding: var(--margin-xs);
+  display: flex;
+  align-items: flex-start;
+  width: 60ch;
+}
+.filterBar {
+  padding: var(--margin-xxxs) var(--margin-tiny);
+  display: flex;
+}
+
+/* catalogTableGrid uneditableData (lightNeutrals[10]): the read-only grid's checkbox and data
+   cells. Doubled to sit over the cell's own background, as JSS order does live. */
+.uneditable.uneditable {
+  background: var(--color-light-neutral-10);
+}
+
+/* The select-all box with the cursor on it: components/checkbox's hover (doubled to sit over
+   the checkbox module's own states). */
+.cbHover.cbHover.cbHover {
+  border-color: var(--border-color-focus);
+  background-color: var(--accent-subtle-bg);
+}
+.cbHover.cbHover.cbHoverChecked {
+  border: none;
+  background: var(--color-primary-400);
+}
+
+/* The primary button the cursor rests on: components/button's primary hover. */
+.frame[data-hover-btn="next"] [data-testid="records-next"]:not([disabled]),
+.frame[data-hover-btn="import"] [data-testid="match-import"]:not([disabled]) {
+  background: var(--color-primary-400);
+  box-shadow: var(--box-shadow-button-hover-primary);
+}
+
+/* --- columnMatcher (components/catalog/columnMatcher/index.module.css) -------------------------- */
+.matchContainer {
+  display: grid;
+  grid-template-columns: auto auto auto;
+  padding: var(--margin-fxxs) var(--margin-goldilocks);
+}
+.matchElement {
+  display: flex;
+  align-items: center;
+  gap: var(--margin-fxxs);
+  padding: var(--margin-xs);
+  color: var(--fg-default);
+  border-bottom: var(--border-solid-light);
+}
+.matchHeader.matchHeader {
+  color: var(--fg-strong);
+}
+.matchSpacer {
+  justify-content: center;
+  color: var(--fg-subtle);
+}
+/* components/select iconContainer. */
+.selectIcon {
+  display: flex;
+}
+.selectIcon > :global(.icon):not(#\20),
+.selectIcon > :global(.lucide):not(#\20) {
+  font-size: 100%;
+}
+
+/* --- cursor ------------------------------------------------------------------------------- */
+.cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 10000;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 200ms ease-out,
+    transform 650ms var(--ease-in-out);
+}
+.cursor[data-shown="true"] {
+  opacity: 1;
+}
+.cursor svg {
+  display: block;
+  transform-origin: 2px 1px;
+  transition: transform 90ms ease-out;
+}
+.cursor[data-pressed="true"] svg {
+  transform: scale(0.86);
+}
+
+/* Reduced motion: no loop; the frame rests on the filled form (see the component). */
+@media (prefers-reduced-motion: reduce) {
+  .frame [data-anim],
+  .overlay,
+  .dialog,
+  .recordsModal,
+  .matchModal,
+  .cursor {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* --- the picker's filter (as the Registry loop): menus fade like the console's dropdown, rows
+   the filter excludes fade where they are, then the rest slide up -------------------------- */
+.frame [data-anim="add-filter-menu"],
+.frame [data-anim="filter-card"],
+.frame [data-anim="filter-options"] {
+  transition: opacity 120ms ease-out;
+  pointer-events: none;
+}
+.frame [data-anim^="add-filter-"][data-hover="true"] > div,
+.frame [data-anim^="filter-option-"][data-hover="true"] > div {
+  background: var(--accent-subtle-bg);
+}
+.frame[data-press-row="true"] [data-anim^="add-filter-"][data-hover="true"],
+.frame[data-press-row="true"] [data-anim^="filter-option-"][data-hover="true"] {
+  transform: scale(0.97);
+}
+.frame [data-anim="filter-select"][data-open="true"] {
+  border-color: var(--accent-border);
+}
+.frame [data-reg-row] {
+  transition:
+    top 380ms var(--ease-out),
+    opacity 200ms ease-out;
+}
+.frame [data-reg-row][data-dimmed="true"] {
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .frame [data-reg-row] {
+    transition: none !important;
+  }
+}

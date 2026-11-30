@@ -1,0 +1,13 @@
+/* Local workaround: styles/guard.css reverts `p` to the browser default (1em margins) with one
+   element of specificity, which beats console.css's `:where(.lc) * { margin: 0 }` (zero
+   specificity), so console paragraphs grow margins they don't have live. */
+.actions p {
+  margin: 0;
+}
+
+/* Design change from live (Nathan, 2026-11-15): the toolbar dividers use the -30 neutral
+   (--border-color-subtle = --color-light-neutral-30) instead of the console's
+   --border-color-strong, so they sit back behind the buttons. */
+.separator {
+  background-color: var(--border-color-subtle);
+}

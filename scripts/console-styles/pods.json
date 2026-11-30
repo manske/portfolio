@@ -1,0 +1,18 @@
+{
+  "modules": [
+    "components/sidebar/index.module.css",
+    "components/spinner/index.module.css"
+  ],
+  "files": [
+    "components/icons/addGroup/index.tsx",
+    "components/icons/addPod/index.tsx",
+    "components/icons/podCompute/index.tsx",
+    "components/icons/podTemplate/index.tsx",
+    "components/icons/ram/index.tsx",
+    "components/icons/jupyterLogo2/index.tsx",
+    "components/icons/rLogo2/index.tsx",
+    "utils/stringToHash.ts",
+    "css/tertiaryColors.tsx",
+    "components/icons/loader/index.tsx"
+  ]
+}

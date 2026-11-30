@@ -23,33 +23,35 @@
 
   --null: rgba(255, 255, 255, 0);
   --light--neutrals--00--white: rgba(255, 255, 255, 1);
-  --light--neutrals--10: rgba(250, 251, 252, 1);
-  --light--neutrals--20: rgba(247, 248, 250, 1);
-  --light--neutrals--30: rgba(240, 241, 245, 1);
-  --light--neutrals--40: rgba(223, 225, 230, 1);
-  --light--neutrals--50: rgba(193, 199, 208, 1);
-  --light--neutrals--60: rgba(179, 186, 197, 1);
-  --light--neutrals--70: rgba(165, 173, 186, 1);
-  --light--neutrals--80: rgba(151, 160, 175, 1);
-  --light--neutrals--90: rgba(137, 147, 164, 1);
-  --dark--neutrals--100: rgba(122, 134, 154, 1);
-  --dark--neutrals--200: rgba(107, 119, 140, 1);
-  --dark--neutrals--300--general--text: rgba(94, 108, 132, 1);
-  --dark--neutrals--400: rgba(80, 95, 121, 1);
-  --dark--neutrals--500: rgba(66, 82, 110, 1);
-  --dark--neutrals--600: rgba(52, 69, 99, 1);
-  --dark--neutrals--700: rgba(37, 56, 88, 1);
-  --dark--neutrals--800: rgba(23, 43, 77, 1);
-  --dark--neutrals--900: rgba(9, 30, 66, 1);
-  --dark--neutrals--1000: rgba(21, 26, 48, 1);
-  --dark--neutrals--1100--black: rgba(16, 20, 38, 1);
-  --neutral-500--transparent--4: rgba(66, 82, 110, 0.04);
-  --neutral-500--transparent--8: rgba(66, 82, 110, 0.08);
-  --neutral-500--transparent--16: rgba(66, 82, 110, 0.16);
-  --neutral-500--transparent--24: rgba(66, 82, 110, 0.24);
-  --neutral-500--transparent--32: rgba(66, 82, 110, 0.3199999928474426);
-  --neutral-500--transparent--40: rgba(66, 82, 110, 0.4000000059604645);
-  --neutral-500--transparent--48: rgba(66, 82, 110, 0.47999998927116394);
+  /* Neutral scale: original hues and lightness, saturation at 75% of the original
+     (capped at 20%), so the greys keep a light cool blue tint. */
+  --light--neutrals--10: hsl(210 19% 98.4%);
+  --light--neutrals--20: hsl(220 17% 97.5%);
+  --light--neutrals--30: hsl(228 15% 95.1%);
+  --light--neutrals--40: hsl(223 9% 88.8%);
+  --light--neutrals--50: hsl(216 10% 78.6%);
+  --light--neutrals--60: hsl(217 10% 73.7%);
+  --light--neutrals--70: hsl(217 10% 68.8%);
+  --light--neutrals--80: hsl(218 10% 63.9%);
+  --light--neutrals--90: hsl(218 10% 59%);
+  --dark--neutrals--100: hsl(218 10% 54.1%);
+  --dark--neutrals--200: hsl(218 10% 48.4%);
+  --dark--neutrals--300--general--text: hsl(218 13% 44.3%);
+  --dark--neutrals--400: hsl(218 15% 39.4%);
+  --dark--neutrals--500: hsl(218 19% 34.5%);
+  --dark--neutrals--600: hsl(218 20% 29.6%);
+  --dark--neutrals--700: hsl(218 20% 24.5%);
+  --dark--neutrals--800: hsl(218 20% 19.6%);
+  --dark--neutrals--900: hsl(218 20% 14.7%);
+  --dark--neutrals--1000: hsl(229 20% 13.5%);
+  --dark--neutrals--1100--black: hsl(229 20% 10.6%);
+  --neutral-500--transparent--4: hsl(218 19% 34.5% / 0.04);
+  --neutral-500--transparent--8: hsl(218 19% 34.5% / 0.08);
+  --neutral-500--transparent--16: hsl(218 19% 34.5% / 0.16);
+  --neutral-500--transparent--24: hsl(218 19% 34.5% / 0.24);
+  --neutral-500--transparent--32: hsl(218 19% 34.5% / 0.32);
+  --neutral-500--transparent--40: hsl(218 19% 34.5% / 0.4);
+  --neutral-500--transparent--48: hsl(218 19% 34.5% / 0.48);
   --white-00--8: rgba(255, 255, 255, 0.07999999821186066);
   --white-00--16: rgba(255, 255, 255, 0.1599999964237213);
   --white-00--24: rgba(255, 255, 255, 0.23999999463558197);
@@ -57,14 +59,23 @@
   --white-00--40: rgba(255, 255, 255, 0.4000000059604645);
   --white-00--40: rgba(255, 255, 255, 0.47999998927116394);
 
-  --light-text: var(--dark--neutrals--300--general--text);
-  --dark-text: var(--dark--neutrals--600);
+  /* Same slate hue as the neutrals scale. Saturation is the knob for blueness;
+     lightness for darkness. */
+  --light-text: hsl(218 13% 42%);
+  --dark-text: hsl(216 15% 12%);
 }
 
-@media (min-width: 1400px) {
-  .container-mw-xl {
-    max-width: 1140px;
-  }
+/* Fluid containers: fill the viewport with a side gutter until they reach one shared max width,
+   instead of Bootstrap's stepped widths (540/720/960/1140/1320), which left large margins
+   just below each breakpoint. Overrides bootstrap-grid.css (imported above). */
+:root {
+  --page-gutter: clamp(16px, 4vw, 40px);
+}
+
+.container {
+  max-width: calc(1120px + 2 * var(--page-gutter));
+  padding-left: var(--page-gutter);
+  padding-right: var(--page-gutter);
 }
 
 html {
@@ -135,6 +146,30 @@ li {
   font-size: 14px;
 }
 
+/* Inline code in body copy: a Slack-style highlight (raspberry text on a faint
+   tinted, outlined chip) in the same mono font as the notebook cells. */
+p code {
+  font-family: "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.86em;
+  color: #e01e5a;
+  background: rgba(29, 28, 29, 0.04);
+  border: 1px solid rgba(29, 28, 29, 0.13);
+  border-radius: 3px;
+  padding: 1px 4px;
+  white-space: nowrap;
+}
+
+/* On phones, long snippets would overflow the column, so let them wrap (each line
+   keeps its own chip). */
+@media (max-width: 575.98px) {
+  p code {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    -webkit-box-decoration-break: clone;
+    box-decoration-break: clone;
+  }
+}
+
 .body__small {
   font-size: 14px;
 }
@@ -151,18 +186,141 @@ li {
   line-height: 1.3em;
 }
 
+/* Small labels (nav links, eyebrows above page titles): sentence case, tight tracking. */
 .smalls {
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  font-size: 10px;
+  letter-spacing: 0.01em;
+  font-size: 11px;
   margin-bottom: 6px;
-  line-height: 18px;
+  line-height: 20px;
 }
 
-.tinys {
-  letter-spacing: 0.1em;
-  font-size: 9px;
+/* Eyebrows ("Project", the home intro line) sit lighter than the nav so they don't read as the same element. */
+p.smalls {
+  text-wrap: balance;
+  color: var(--dark--neutrals--100);
+}
+
+/* Project credits sidebar (components/credits). Quieter than the body copy beside it:
+   body-grey names, lighter roles on their own line, a small label over each group. */
+.credits {
+  margin: 6px 0 0;
+}
+
+.credits__group + .credits__group {
+  margin-top: 24px;
+}
+
+.credits dt {
+  font-weight: 400;
+  font-size: 11px;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+  color: var(--dark--neutrals--100);
+  margin-bottom: 6px;
+}
+
+.credits dd {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+  color: var(--light-text);
+}
+
+.credits dd + dd {
+  margin-top: 10px;
+}
+
+.credits__role {
+  display: block;
+  font-size: 12px;
+  color: var(--dark--neutrals--100);
+}
+
+/* LatchBio Console case study: a quiet label over each animation (component, then one line). */
+.console-anim__label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 2px;
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+}
+.console-anim__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   color: var(--dark-text);
+}
+/* A component's name with the icon the console's own nav uses for it. */
+.console-anim__part {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.console-anim__icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.console-anim__arrow {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: var(--dark--neutrals--100);
+}
+/* Set like the body paragraphs (same colour and line height), so a caption that wraps reads as
+   part of the text rather than a different style. */
+.console-anim__caption {
+  /* Always its own line under the title, so every component's label reads the same. */
+  flex-basis: 100%;
+  color: var(--light-text);
+  line-height: 2em;
+}
+/* No wider than the section's intro text above it (the 7-of-12 column inside the same row). Done
+   with right padding rather than max-width, so the caption still takes the whole line and breaks
+   under the title. */
+@media (min-width: 768px) {
+  .console-anim__caption {
+    box-sizing: border-box;
+    padding-right: calc(41.6667% + 8.75px);
+  }
+}
+/* A connection's two notes: the problem it answered, and what it changed. */
+.console-anim__why {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 8px 32px;
+  margin: -4px 0 20px;
+  max-width: 72ch;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+}
+.console-anim__why dt {
+  margin-bottom: 2px;
+  font-size: 12px;
+  /* Bootstrap bolds <dt>; the page's labels are all regular weight. */
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: var(--dark--neutrals--100);
+}
+/* Set like the body paragraphs above (colour, line height), not as darker, tighter callouts. */
+.console-anim__why dd {
+  margin: 0;
+  color: var(--light-text);
+  line-height: 2em;
+  text-wrap: pretty;
+}
+.console-anim__credit {
+  margin: 0;
+  font-size: 12px;
+  line-height: 20px;
+  letter-spacing: 0.01em;
+  color: var(--dark--neutrals--100);
 }
 
 .larges {
@@ -275,6 +433,22 @@ VIDEO {
   background: #ebebeb;
 }
 
+/* Same light grey as the case-study header band. */
+.bg__lightest__grey {
+  background: var(--light--neutrals--20);
+}
+
+/* Image-only case study gallery: tinted bands, one centered visual each, hairlines between. */
+.gallery {
+  background: var(--light--neutrals--20);
+}
+.gallery__band {
+  padding: clamp(48px, 10vw, 128px) 0;
+}
+.gallery__band + .gallery__band {
+  border-top: 1px solid hsl(218 13% 42% / 0.1);
+}
+
 .small-spacer {
   height: 60px;
   width: 100%;
@@ -289,6 +463,23 @@ VIDEO {
 .chunky__block {
   padding-top: 110px;
   padding-bottom: 90px;
+}
+
+/* For a block that continues the one above it (e.g. a demo right after its intro),
+   so the two don't get both blocks' padding (~200px) between them. */
+.chunky__block.chunky__block--flush-top {
+  padding-top: 0;
+}
+
+/* A block on its own (e.g. a lone heading between two bands): the same space below as above, less
+   the heading's own bottom margin (14px), so it sits in the middle of its band. */
+.chunky__block.chunky__block--even {
+  padding-bottom: 96px;
+}
+
+/* Text that introduces the block right below it: a short gap instead of the full 90px. */
+.chunky__block.chunky__block--lead-in {
+  padding-bottom: 40px;
 }
 
 .chunky__hero {
@@ -382,9 +573,85 @@ VIDEO {
       color: var(--dark-text);
       font-family: title-italic, sans-serif;
     }
+    .label__text {
+      position: relative;
+    }
+    /* Hovering the card (or focusing its link) draws an arrow on after the title, without moving
+       the centred title: the shaft draws left to right while the whole arrow drifts a few px
+       forward, and the head opens from its tip as the shaft nears it, so it reads as one stroke.
+       The curve starts quick and settles long (--arrow-ease). Leaving is one quick fade back. */
+    .label__arrow {
+      --arrow-ease: cubic-bezier(0.32, 0.72, 0, 1);
+      position: absolute;
+      left: 100%;
+      top: 50%;
+      width: 16px;
+      height: 16px;
+      /* The shaft sits at the middle of the lowercase letters (half the x-height above the
+         baseline), where a hyphen or dash would, not at the middle of the line box. */
+      margin: -8.6px 0 0 6px;
+      overflow: visible;
+      opacity: 0;
+      transform: translateX(-4px);
+      transition:
+        opacity 140ms ease-out,
+        transform 140ms ease-out;
+    }
+    .label__arrow-shaft {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 1;
+      transition: stroke-dashoffset 140ms ease-out;
+    }
+    .label__arrow-head {
+      transform-box: view-box;
+      transform-origin: 13px 8px;
+      opacity: 0;
+      transform: scale(0.4);
+      transition:
+        opacity 100ms ease-out,
+        transform 100ms ease-out;
+    }
     p {
       display: inline-block;
       font-size: 10px;
+    }
+  }
+  @media (hover: hover) and (pointer: fine) {
+    & a:hover .label__arrow {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 120ms ease-out,
+        transform 420ms var(--arrow-ease);
+    }
+    & a:hover .label__arrow-shaft {
+      stroke-dashoffset: 0;
+      transition: stroke-dashoffset 340ms var(--arrow-ease);
+    }
+    & a:hover .label__arrow-head {
+      opacity: 1;
+      transform: none;
+      transition:
+        opacity 160ms ease-out 130ms,
+        transform 380ms var(--arrow-ease) 130ms;
+    }
+  }
+  & a:focus-visible .label__arrow,
+  & a:focus-visible .label__arrow-head {
+    opacity: 1;
+    transform: none;
+  }
+  & a:focus-visible .label__arrow-shaft {
+    stroke-dashoffset: 0;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    /* Fade only: no drift, no draw. */
+    .label__arrow,
+    .label__arrow-head {
+      transform: none !important;
+    }
+    .label__arrow-shaft {
+      stroke-dashoffset: 0 !important;
     }
   }
   a {
@@ -454,12 +721,6 @@ VIDEO {
   }
 }
 
-@media (min-width: 576px) {
-  .hidden {
-    display: none;
-  }
-}
-
 @media (max-width: 720px) {
   .persona {
     padding-right: 20px;
@@ -471,9 +732,14 @@ VIDEO {
   }
 }
 
-@media (max-width: 576px) {
-  .hidden {
-    display: block;
+.hero_padding .larges {
+  text-wrap: balance;
+}
+
+@media (max-width: 575.98px) {
+  /* Slightly larger than desktop's 40px on phones, where the headline wraps onto two lines. */
+  .hero_padding .larges {
+    font-size: 48px;
   }
 }
 
@@ -504,14 +770,27 @@ VIDEO {
 }
 
 .logo__name {
+  /* The title text's colour (.larges), at rest; on hover it eases to the nav links' resting grey
+     (the links do the reverse), at the same pace as the links. */
   .logo {
-    color: var(--light--neutrals--40);
-    transition: color 0.75s ease;
+    color: var(--dark-text);
     height: 18px;
+    transition: color 0.4s ease;
   }
-  &:hover {
-    .logo {
-      color: var(--light--neutrals--50);
+  &:hover .logo {
+    color: var(--light-text);
+  }
+
+  /* Hover: the m slides out from behind the n (see Logo). It moves from 104 (the original logo) to
+     172 in the logo's own units (Inter Bold at 300): a tight "nm", 21 between the letters (Inter's
+     own spacing is 36). Past about 167 the m is clear of the cut, so it ends whole. */
+  .logo__m {
+    transition: transform 300ms cubic-bezier(0.23, 1, 0.32, 1);
+  }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    &:hover .logo__m {
+      transform: translateX(68px);
+      transition-duration: 450ms;
     }
   }
 }
@@ -647,8 +926,6 @@ VIDEO {
 
 .link {
   position: relative;
-
-  --transform-direction: translateY(-100%);
 }
 
 .link a:not(#\\20) {
@@ -657,12 +934,156 @@ VIDEO {
   text-decoration: none;
 }
 
-.link a:hover + .link__bg__container .link__bg {
-  transform: translate(0, 0) !important;
-  transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1);
-  opacity: 1;
+/* An inline link (components/link, `inline`): the directional tint, plus a mid-grey underline so
+   it reads as a link inside a paragraph. On hover the tint takes over and the underline fades
+   out; leaving, it fades back in once the tint is about halfway gone (the tint's wipe is 600ms). */
+.link--inline a:not(#\\20) {
+  color: var(--dark-text);
+}
+.link__text {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--light--neutrals--80);
+  transition: text-decoration-color 250ms ease-out 250ms;
+}
+@media (hover: hover) and (pointer: fine) {
+  .link--inline a:hover .link__text {
+    text-decoration-color: transparent;
+    transition: text-decoration-color 200ms ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .link__text {
+    transition: none !important;
+  }
 }
 
+/* The h5ad case study's "Watch a replay" button, under the live widget (LazySections): a quiet
+   text button in the inline link's style, so it reads as an option, not a call to action. */
+/* The h5ad page's story under the widget: numbered steps, each setting the widget's view. */
+/* The widget and its story: stacked by default (the steps as wide as the case-study text);
+   side by side once there's room for the widget near full size beside a 260px column. The row
+   runs into the empty grid column on the right of the case study's column (1/10 of its width). */
+.viewer-steps-col {
+  max-width: 600px;
+}
+@media (min-width: 1400px) {
+  .viewer-layout {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 24px;
+    /* The widget and steps kept together at the right, the right edge at the container's: the
+       widget moves left, past the text, as it grows (up to 1000px wide, LazySections), out to
+       24px from the window's left edge at most (the container is a fixed 1320px from here up). */
+    margin-left: calc(-10% - 102px - (100vw - 1320px) / 2 + 24px);
+    margin-right: calc(-10% - 60px);
+  }
+  .viewer-stage {
+    flex: 0 1 1000px;
+    min-width: 0;
+  }
+  .viewer-steps-col {
+    flex: 0 0 248px;
+  }
+  .viewer-steps {
+    margin-top: 0 !important;
+  }
+  .viewer-steps__caption {
+    font-size: 13px;
+    line-height: 1.55;
+  }
+}
+.viewer-steps {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.viewer-steps button {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  margin: 0 -12px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 200ms ease-out;
+}
+.viewer-steps button[aria-pressed="true"] {
+  background: rgba(26, 30, 35, 0.04);
+}
+@media (hover: hover) and (pointer: fine) {
+  .viewer-steps button:not([aria-pressed="true"]):hover {
+    background: rgba(26, 30, 35, 0.025);
+  }
+}
+.viewer-steps button:active {
+  transform: scale(0.995);
+}
+/* The step's number: plain figures on the title's line, no badge. */
+.viewer-steps__n {
+  flex: none;
+  width: 12px;
+  font-size: 13px;
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+  color: var(--light-text);
+  opacity: 0.7;
+  transition:
+    color 200ms ease-out,
+    opacity 200ms ease-out;
+}
+.viewer-steps__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.viewer-steps__title {
+  line-height: 22px;
+  color: var(--light-text);
+  transition: color 200ms ease-out;
+}
+.viewer-steps__caption {
+  line-height: 1.6;
+  color: var(--light-text);
+  opacity: 0.75;
+  transition: opacity 200ms ease-out;
+}
+.viewer-steps button[aria-pressed="true"] .viewer-steps__n,
+.viewer-steps button[aria-pressed="true"] .viewer-steps__title {
+  color: var(--dark-text);
+  opacity: 1;
+}
+.viewer-steps button[aria-pressed="true"] .viewer-steps__caption {
+  opacity: 1;
+}
+/* Under the widget's data credit. */
+.viewer-note {
+  margin: 8px 0 0;
+  max-width: 600px;
+  color: var(--light-text);
+  line-height: 1.6;
+}
+@media (prefers-reduced-motion: reduce) {
+  .viewer-steps button,
+  .viewer-steps__n,
+  .viewer-steps__title,
+  .viewer-steps__caption {
+    transition: none;
+  }
+}
+
+/* The directional hover's tint (components/link): it rests clipped just off the top edge, and
+   the Link component slides it in and out with the Web Animations API from the edges the
+   pointer crosses. No CSS transition, no opacity fade: the container's overflow clips it. */
 .link__bg__container {
   position: absolute;
   top: -4px;
@@ -671,18 +1092,62 @@ VIDEO {
   bottom: -4px;
 
   overflow: hidden;
+  pointer-events: none;
 
   z-index: 1;
 }
 
 .link__bg {
+  display: block;
   background-color: var(--neutral-500--transparent--8);
   width: 100%;
   height: 100%;
 
-  transform: var(--transform-direction);
+  transform: translate(0, -100%);
+}
 
-  transition: transform 0.6s cubic-bezier(0.76, 0, 0.24, 1),
-    opacity 0.1s linear 0.6s;
-  opacity: 0;
+/* Closing pull quote on the LatchBio Console case study. The opening mark hangs
+   in the margin, so the text lines up with the rest of the column. */
+.console-quote {
+  margin: 0;
+}
+.console-quote blockquote {
+  margin: 0 0 24px;
+}
+.console-quote blockquote p {
+  position: relative;
+  margin: 0;
+  font-family: title, serif;
+  /* The same size as the page's h2s (bootstrap-reboot), so the quote does not
+     shout over the section headings. */
+  font-size: calc(1.325rem + 0.9vw);
+  line-height: 1.25;
+  color: var(--dark-text);
+  text-wrap: pretty;
+}
+.console-quote__mark {
+  position: absolute;
+  right: 100%;
+  padding-right: 0.08em;
+}
+.console-quote figcaption {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.6;
+}
+.console-quote__name {
+  color: var(--dark-text);
+}
+.console-quote figcaption span:not(.console-quote__name) {
+  color: var(--light-text);
+}
+.console-quote__note {
+  font-size: 12px;
+  margin-top: 6px;
+}
+@media (min-width: 1200px) {
+  .console-quote blockquote p {
+    font-size: 2rem;
+  }
 }

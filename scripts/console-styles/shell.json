@@ -1,0 +1,18 @@
+{
+  "modules": [
+    "components/navbar/index.module.css",
+    "components/pageNavbar/index.module.css",
+    "components/button/index.module.css",
+    "components/avatar/index.module.css"
+  ],
+  "files": [
+    "components/icons/navbarIcons/data/index.tsx",
+    "components/icons/navbarIcons/catalog/index.tsx",
+    "components/icons/navbarIcons/workflows/index.tsx",
+    "components/icons/navbarIcons/pods/index.tsx",
+    "components/icons/navbarIcons/plots/index.tsx",
+    "components/icons/navbarIcons/help/index.tsx",
+    "components/button/index.tsx",
+    "types/dragAndDrop.ts"
+  ]
+}

@@ -1,0 +1,202 @@
+/* Motion for the Plots animation (animations/PlotsAnimation.tsx). Two shared curves: ease-out
+   for things entering, ease-in-out for the cursor moving across the screen. Entrances that are
+   new elements in the console (a cell, an action row, a widget) run as mount animations; state
+   changes on elements that stay are transitions on data-* attributes. */
+
+.frame {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* --- pages: the shell stays put, the page under it changes ----------------------------------- */
+.layerHome,
+.layerNotebook {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  min-width: 0;
+}
+.layerHome {
+  transition: opacity 400ms ease;
+}
+.layerHome[data-on="false"] {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms ease-out;
+}
+.layerNotebook {
+  opacity: 0;
+  pointer-events: none;
+  /* Leaving (the loop's reset): a plain fade, crossfading with the home. */
+  transition: opacity 400ms ease;
+}
+.layerNotebook[data-on="true"] {
+  opacity: 1;
+  /* Inherit, not auto: the frame ignores the pointer (LazyAnimation), so a hovered row
+     never shows its controls. */
+  pointer-events: inherit;
+  /* The route change: a short fade in. */
+  transition: opacity 220ms var(--ease-out) 60ms;
+}
+
+/* --- typing ----------------------------------------------------------------------------------- */
+.caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 1.15em;
+  margin-left: 1px;
+  margin-right: -2.5px;
+  vertical-align: text-bottom;
+  background: var(--fg-strong);
+  animation: blink 1060ms steps(1, end) infinite;
+}
+/* A caret holds steady while keys are going in. */
+.caret[data-typing="true"] {
+  animation: none;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.layerHome [data-testid="start-button"] {
+  transition: transform 160ms var(--ease-out);
+}
+.layerHome[data-start-pressed="true"] [data-testid="start-button"] {
+  transform: scale(0.97);
+}
+
+/* --- the agent renames the notebook ----------------------------------------------------------- */
+.titleStack {
+  display: grid;
+  min-width: 0;
+}
+.titleStack > span {
+  grid-area: 1 / 1;
+  transition: opacity 220ms var(--ease-out);
+}
+.titleStack[data-renamed="false"] > span:last-child,
+.titleStack[data-renamed="true"] > span:first-child {
+  opacity: 0;
+  transition-duration: 140ms;
+  transition-timing-function: ease-out;
+}
+
+/* --- new things the agent adds ---------------------------------------------------------------- */
+/* The cell: the beat's lead. */
+.cellEnter {
+  animation: enter 420ms var(--ease-out) backwards;
+}
+/* Its action row in the panel and its outline node: support, a quieter fade. */
+.actionEnter {
+  /* Held back a beat: the status line glides out of this row's place first (FLIP, 260ms), so
+     the two never overlap. */
+  animation: enterSmall 260ms var(--ease-out) 180ms backwards;
+}
+.outline[data-has-cell="true"] [draggable] {
+  animation: fade 260ms var(--ease-out) 80ms backwards;
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+@keyframes enterSmall {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* --- the widget renders -------------------------------------------------------------------------- */
+/* Its frame comes up with the cell's run ("Updating…"). */
+.widget {
+  animation: enter 360ms var(--ease-out) backwards;
+}
+/* Then the figure builds, each part as the last settles: axes, the spots, the cluster colours
+   spreading out from the middle, the legend. Hidden parts snap back with no transition. */
+.widget [data-part] {
+  transition: none;
+}
+.widget[data-drawn="false"] [data-part="axes"],
+.widget[data-drawn="false"] [data-part="spots"],
+.widget[data-drawn="false"] [data-part="legend"] {
+  opacity: 0;
+}
+.widget[data-drawn="false"] [data-part="color"] {
+  clip-path: circle(0% at 49% 45%);
+}
+.widget[data-drawn="true"] [data-part="color"] {
+  clip-path: circle(34.5% at 49% 45%);
+}
+.widget[data-drawn="true"] [data-part="axes"] {
+  transition: opacity 240ms var(--ease-out);
+}
+.widget[data-drawn="true"] [data-part="spots"] {
+  transition: opacity 320ms var(--ease-out) 180ms;
+}
+.widget[data-drawn="true"] [data-part="color"] {
+  transition: clip-path 1100ms var(--ease-out) 460ms;
+}
+.widget[data-drawn="true"] [data-part="legend"] {
+  transition: opacity 280ms var(--ease-out) 950ms;
+}
+
+/* The h5 viewer (H5Widget): held back under "Updating…" while the cell runs, then it fades up. */
+.widget[data-drawn="false"] [data-part="viewer"] {
+  opacity: 0.25;
+}
+.widget[data-drawn="true"] [data-part="viewer"] {
+  transition: opacity 520ms var(--ease-out);
+}
+
+
+/* --- cursor ------------------------------------------------------------------------------- */
+.cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 10000;
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    opacity 200ms ease-out,
+    transform 650ms var(--ease-in-out);
+}
+.cursor[data-shown="true"] {
+  opacity: 1;
+}
+.cursor svg {
+  display: block;
+  transform-origin: 2px 1px;
+  transition: transform 90ms ease-out;
+}
+.cursor[data-pressed="true"] svg {
+  transform: scale(0.86);
+}
+
+/* Reduced motion: no loop; the frame rests on the rendered widget (see PlotsAnimation), still. */
+@media (prefers-reduced-motion: reduce) {
+  .frame *,
+  .frame *::before,
+  .frame *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}

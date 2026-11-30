@@ -33,7 +33,7 @@ export default function Page() {
               <em>
                 I also have an{" "}
                 <Link target="_blank" href="https://www.instagram.com/manskee/">
-                  instagram
+                  Instagram
                 </Link>
                 .
               </em>

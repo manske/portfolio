@@ -1,0 +1,172 @@
+/* The JSS parts of the Data info sidebar, copied from the console source (react-jss styles
+   don't go through the sync): components/sidebar/ldata (metadata, description,
+   ) and components/select SelectBase (styledControl at displaySize "sm",
+   from theme.components.input). */
+
+.metadata {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-bottom: 0;
+}
+
+.description {
+  align-items: center;
+  display: flex;
+  gap: 4px;
+  min-height: 24px;
+  font-size: 14px;
+}
+
+.styledControl {
+  line-height: 20px;
+  letter-spacing: 0.012em;
+  transition:
+    background 400ms ease,
+    box-shadow 400ms ease,
+    border 400ms ease;
+  border: 0.5px solid var(--input-border-color);
+  border-radius: var(--border-radius-input);
+  color: var(--fg-default);
+  outline: none;
+  width: 100%;
+  font: inherit;
+  background-color: var(--input-background-color);
+  padding: 5px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  font-weight: 300;
+}
+.sm.styledControl {
+  padding: 3px 8px;
+  font-size: 12px;
+  min-height: 24px;
+}
+.styledControl:hover {
+  background-color: var(--bg-surface);
+}
+.buttonContainer {
+  display: flex;
+  align-items: center;
+  max-width: 100%;
+  position: relative;
+}
+.sm {
+}
+.buttonTitle {
+  flex-grow: 1;
+  flex-shrink: 1;
+  min-width: 0;
+  text-overflow: ellipsis;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  line-height: inherit;
+  font-size: inherit;
+}
+.chevron {
+  margin-left: 8px;
+  color: var(--fg-muted);
+}
+
+/* SelectBase flavor "ghost" (console source): reads as plain text until hovered. */
+.styledControl.flavorGhost {
+  border-color: transparent;
+  background-color: transparent;
+}
+.styledControl.flavorGhost:hover {
+  border-color: var(--input-border-color);
+  background-color: var(--bg-surface);
+}
+
+/* Design change from live (Nathan, 2026-11-15): the "Members can" select is inline: the ghost
+   flavor, sized to its text and pulled out by its padding so the chevron lines up with the
+   values above it. */
+.inline {
+  width: auto;
+  margin-right: -8px;
+}
+
+/* components/eventCard EventsSidebarCards (provenance): JSS from the console source. Body type
+   is line-height 1.5em, letter-spacing 0.012em. */
+.eventsGap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.eventsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.eventsTitle {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  line-height: 1.5em;
+  letter-spacing: 0.012em;
+  font-size: 12px;
+  color: var(--fg-default);
+}
+.eventCard {
+  display: flex;
+  flex-direction: row;
+  gap: 8px;
+  color: var(--fg-default);
+}
+.eventCard > :global(.icon):not(#\20) {
+  font-size: 12px;
+  /* Design change from live (Nathan, 2026-11-15): centre the 12px icon on the event's first
+     18px line instead of pinning it to the card's top edge. */
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.eventInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.eventHeader {
+  display: flex;
+  gap: 8px;
+  line-height: 1.5em;
+  letter-spacing: 0.012em;
+  font-size: 12px;
+  color: var(--fg-default);
+}
+.eventLine {
+  display: flex;
+  gap: 8px;
+  line-height: 1.5em;
+  letter-spacing: 0.012em;
+  font-size: 12px;
+  color: var(--fg-muted);
+}
+/* Design change from live (Nathan, 2026-11-15): no underline on "See Full History »". */
+.seeAll {
+  text-decoration: none;
+}
+
+/* Design change from live (Nathan, 2026-11-15): the event's link icon sits inline with its text:
+   a 12px icon right after the sub-cause instead of a padded square button with a 15px icon.
+   It keeps a 2px hover pad, pulled back by a matching negative margin. */
+.eventLineLinked {
+  gap: 4px;
+  align-items: center;
+}
+.eventLink:not(#\20) {
+  /* Design change from live (Nathan, 2026-11-15): an arrow-up-right in the line's own muted
+     colour instead of a blue chain link. */
+  color: inherit;
+  padding: 2px;
+  margin: -2px;
+  min-height: 0;
+  border-radius: var(--border-radius-small);
+}
+.eventLink :global(.lucide):not(#\20) {
+  font-size: 12px;
+}
+.eventLink:not(#\20):hover {
+  color: var(--fg-default);
+}

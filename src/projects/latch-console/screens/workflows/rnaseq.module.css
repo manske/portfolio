@@ -1,0 +1,30 @@
+/* The filled samplesheet's Files cell (RnaSeqSheet.tsx PairedFiles): "Paired End" over each
+   sample's two FASTQs, each with the console's sequence-file icon at 1em. */
+.files {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.kind {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--fg-muted);
+}
+.file {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--fg-default);
+}
+.fileIcon:not(#\20) {
+  flex-shrink: 0;
+  font-size: 1em;
+  color: var(--fg-muted);
+}
+.fileName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

@@ -1,0 +1,24 @@
+.cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  pointer-events: none;
+  transform-origin: 0 0;
+  filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.25));
+}
+
+.cursor > div {
+  transform-origin: 2px 2px;
+}
+
+.ripple {
+  position: absolute;
+  top: -18px;
+  left: -18px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2px solid #1d60fa;
+  background: rgba(29, 96, 250, 0.12);
+}

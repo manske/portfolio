@@ -1,0 +1,73 @@
+{
+  "live_route": "/data/<a BAM's node id> (reference: Mouse GRCm39/mm39, locus Snap25)",
+  "replica_route": "/bb-preview/console/data-igv/",
+  "width": 1280,
+  "height": 800,
+  "live_root": "#app",
+  "replica_root": ".lc",
+  "checks": [
+    {
+      "key": "nav",
+      "live": "div:has(> #login-container)",
+      "replica": "[data-v=nav]"
+    },
+    {
+      "key": "nav-data",
+      "live": "a#data",
+      "replica": "[data-v=nav-data]"
+    },
+    {
+      "key": "header",
+      "live": "div:has(> [class*='_back-button-container'])",
+      "replica": "[data-v=viewer-header]"
+    },
+    {
+      "key": "back-link",
+      "live": "[class*='_back-link']",
+      "replica": "[data-v=back-link]"
+    },
+    {
+      "key": "actions",
+      "live": "[class*='QVrLTG_actions']",
+      "replica": "[data-v=igv-actions]"
+    },
+    {
+      "key": "title-icon",
+      "live": "[class*='QVrLTG_title'] svg",
+      "replica": "[data-v=igv-title] svg"
+    },
+    {
+      "key": "reference",
+      "live": "[class*='QVrLTG_reference']",
+      "replica": "[data-v=igv-reference]"
+    },
+    {
+      "key": "reference-label",
+      "live": "[class*='QVrLTG_reference'] p",
+      "replica": "[data-v=igv-reference] p"
+    },
+    {
+      "key": "reference-icon",
+      "live": "[class*='QVrLTG_reference-icon']",
+      "replica": "[data-v=igv-reference] [class*='reference-icon']"
+    },
+    {
+      "key": "tick",
+      "live": "[class*='QVrLTG_tick']",
+      "replica": "[data-v=igv-tick]"
+    },
+    {
+      "key": "btn-defaults",
+      "live": "[class*='QVrLTG_tick'] + button",
+      "replica": "[data-v=igv-defaults] button"
+    },
+    {
+      "key": "igv",
+      "live": "[class*='QVrLTG_igv']",
+      "replica": "[data-v=igv]"
+    }
+  ],
+  "_design_changes": [
+    "The header's file icon is the Data tree's icon for the file (AlignmentFile2 for a BAM), not the console's separate AlignmentFile glyph. Same size and colour, so title-icon still passes."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "modules": [
+    "pages/LatchData/index.module.css",
+    "components/ldata/tree/index.module.css",
+    "components/ldata/column/index.module.css",
+    "components/ldata/row/index.module.css",
+    "components/sidebar/index.module.css",
+    "components/fileViewer/igv/index.module.css",
+    "components/sidebar/info/index.module.css",
+    "components/newModal/index.module.css"
+  ],
+  "files": [
+    "components/icons/folderColor/index.tsx",
+    "components/icons/alignmentFile/index.tsx",
+    "components/icons/alignmentFile2/index.tsx",
+    "components/icons/sequenceFile/index.tsx",
+    "components/icons/geneAnnotation2/index.tsx",
+    "components/icons/wigFile/index.tsx",
+    "components/icons/h5adColorFile/index.tsx",
+    "components/icons/tableToDots/index.tsx",
+    "components/icons/baseSpaceImport/index.tsx",
+    "components/icons/bucketS3/index.tsx",
+    "components/icons/bucketGcp/index.tsx",
+    "components/icons/bucket1/index.tsx",
+    "components/icons/pdbIcon/index.tsx",
+    "components/icons/input/index.tsx",
+    "components/icons/output/index.tsx"
+  ]
+}

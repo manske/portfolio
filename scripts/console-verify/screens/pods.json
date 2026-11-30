@@ -1,0 +1,121 @@
+{
+  "live_route": "/apps",
+  "replica_route": "/bb-preview/console/pods/",
+  "width": 1280,
+  "height": 800,
+  "live_root": "#app",
+  "replica_root": ".lc",
+  "checks": [
+    {
+      "key": "nav",
+      "live": "div:has(> #login-container)",
+      "replica": "[data-v=nav]"
+    },
+    {
+      "key": "nav-avatar",
+      "live": "#login-container [class*='_interactive']",
+      "replica": "[data-v=nav-avatar]",
+      "ignore": [
+        "color",
+        "background-color"
+      ]
+    },
+    {
+      "key": "nav-pods",
+      "live": "a[data-label=Pods]",
+      "replica": "[data-v=nav-pods]"
+    },
+    {
+      "key": "nav-help",
+      "live": "[data-label='Get Help']",
+      "replica": "[data-v=nav-help]"
+    },
+    {
+      "key": "page-header",
+      "live": "div:has(> [class*='_topbar'])",
+      "replica": "[data-v=page-header]"
+    },
+    {
+      "key": "page-title",
+      "live": "[class*='_title-container'] > [class*='_title']",
+      "replica": "[data-v=page-title]"
+    },
+    {
+      "key": "tab-selected",
+      "live": "[class*='_tab-element'][class*='_selected']",
+      "replica": "[data-v=tab-selected]"
+    },
+    {
+      "key": "tab",
+      "live": "[class*='_tab-element']:not([class*='_selected'])",
+      "replica": "[data-v=tab]"
+    },
+    {
+      "key": "toolbar",
+      "live": "[class*='contentArea'] > [class^='header']",
+      "replica": "[data-v=pods-toolbar]"
+    },
+    {
+      "key": "pod-group",
+      "live": "[class^='group-0']",
+      "replica": "[data-v=pod-group]"
+    },
+    {
+      "key": "pod-card",
+      "live": "button[class*='buttonContainer']",
+      "replica": "[data-testid=pod-card]"
+    },
+    {
+      "key": "pod-card-body",
+      "live": "button[class*='buttonContainer'] > div:first-child",
+      "replica": "[data-v=pod-card-body]"
+    },
+    {
+      "key": "pod-logo",
+      "live": "[class*='podLogo']",
+      "replica": "[data-v=pod-logo]",
+      "ignore": [
+        "background-color"
+      ]
+    },
+    {
+      "key": "pod-name",
+      "live": "[class*='displayName']",
+      "replica": "[data-v=pod-name]"
+    },
+    {
+      "key": "pod-status",
+      "live": "[class*='statusItem']",
+      "replica": "[data-v=pod-status]"
+    },
+    {
+      "key": "pod-status-dot",
+      "live": "[class*='statusItem'] > [class*='circle']",
+      "replica": "[data-v=pod-status-dot]"
+    },
+    {
+      "key": "pod-start",
+      "live": "button[id^='start-pod']",
+      "replica": "[data-testid=pod-card] [id^=start-pod]"
+    },
+    {
+      "key": "pod-app",
+      "live": "[class*='bottomRowLeft'] a",
+      "replica": "[data-v=pod-apps] a"
+    },
+    {
+      "key": "pod-footer",
+      "live": "[class*='bottomRowContainer']",
+      "replica": "[data-v=pod-footer]"
+    },
+    {
+      "key": "pod-stat",
+      "live": "[class*='computeInfoRowItem']",
+      "replica": "[data-v=pod-stat]",
+      "ignore": [
+        "w"
+      ],
+      "why": "Demo data: the pod has 64 cores (two digits), so its core count stat is wider than live's."
+    }
+  ]
+}

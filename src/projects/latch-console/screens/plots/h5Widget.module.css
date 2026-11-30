@@ -1,0 +1,9 @@
+/* H5Widget: the viewer, with room for the "Updating…" overlay over it. */
+.root {
+  position: relative;
+}
+
+/* The viewer's root centres itself (margin: 0 auto); in a cell it lines up with the inputs. */
+.viewerLeft.viewerLeft {
+  margin-left: 0;
+}
