@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     url: "/",
   },
-  twitter: { card: "summary", title: config.TITLE_BASE, description: DESCRIPTION },
+  twitter: { card: "summary_large_image", title: config.TITLE_BASE, description: DESCRIPTION },
 };
 
 export default function RootLayout({
