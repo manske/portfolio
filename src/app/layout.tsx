@@ -9,8 +9,7 @@ import { Footer } from "@/components/footer";
 // Inter instead of loading its own copy.
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 
-const DESCRIPTION =
-  "Nathan Manske is a design engineer. Product design, front-end and data visualization work, including LatchBio's console for scientists.";
+const DESCRIPTION = "Design Engineer, Introvert, Aspiring Himbo";
 
 export const metadata: Metadata = {
   metadataBase: new URL(config.BASE_URL),
