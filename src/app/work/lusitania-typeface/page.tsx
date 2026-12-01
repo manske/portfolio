@@ -3,11 +3,11 @@ import { config } from "@/config/index.js";
 import CloseUpPoster from "@/images/lusitania-typeface/close-up-poster.jpg";
 import Glyphs from "@/images/lusitania-typeface/glyphs.svg";
 import HOD from "@/images/lusitania-typeface/hod.svg";
-import InTheLand from "@/images/lusitania-typeface/in-the-land.png";
+import InTheLand from "@/images/lusitania-typeface/in-the-land.svg";
 import HeroImage from "@/images/lusitania-typeface/lusitania-hero.jpg";
 import TwoPosters from "@/images/lusitania-typeface/posters-b&w.jpg";
 import Sketches from "@/images/lusitania-typeface/sketches.jpg";
-import WhenIStand from "@/images/lusitania-typeface/when-i-meet.png";
+import WhenIStand from "@/images/lusitania-typeface/when-i-meet.svg";
 
 import { Chunky, ChunkyIndent } from "@/components/layout";
 import { Hero } from "@/components/hero";
@@ -47,8 +47,8 @@ export default function Page() {
         </div>
         <div className="small-spacer"></div>
         <div className="row">
-          <div className="col col-md-8 offset-md-2">
-            <Img src={Glyphs} alt="" />
+          <div className="col col-md-10 offset-md-1">
+            <Img src={Glyphs} alt="The Lusitania capitals, figures and punctuation" />
           </div>
         </div>
         <div className="small-spacer"></div>
