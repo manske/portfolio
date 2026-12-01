@@ -11,6 +11,7 @@ import Mobile from "@/images/recompressor/recompressor-mobile.jpg";
 import type { Metadata } from "next";
 import { Link } from "@/components/link";
 import { Video } from "@/components/video";
+import { Img } from "@/components/img";
 
 export const metadata: Metadata = {
   title: `Recompressor — ${config.TITLE_BASE}`,
@@ -19,7 +20,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <MainTemplate pageName="code__drawings">
-      <Hero heroImg={HeroImage.src}>
+      <Hero heroImg={HeroImage}>
         <p className="smalls">Project </p>
         <h1>Recompressor </h1>
       </Hero>
@@ -48,23 +49,23 @@ export default function Page() {
         </div>
         <div className="row">
           <div className="col col-lg-6 offset-lg-3 col-m-8 offset-lg-2">
-            <Video name="loader"></Video>
+            <Video name="loader" width={1440} height={1080}></Video>
           </div>
         </div>
         <div className="row">
           <div className="col col-lg-6 offset-lg-3 col-m-8 offset-lg-2">
-            <Video name="toggler"></Video>
+            <Video name="toggler" width={1500} height={1080}></Video>
           </div>
         </div>
         <div className="row">
           <div className="col col-lg-6 offset-lg-3 col-m-8 offset-lg-2">
-            <Video name="paster"></Video>
+            <Video name="paster" width={1440} height={1080}></Video>
           </div>
         </div>
 
         <div className="row some__margin">
           <div className="col col-md-10 offset-lg-1 col-m-12">
-            <Video name="drag-and-dropper"></Video>
+            <Video name="drag-and-dropper" width={1440} height={1080}></Video>
           </div>
         </div>
       </ChunkyIndent>
@@ -82,10 +83,10 @@ export default function Page() {
         </div>
         <div className="row some__margin">
           <div className="col-md-7">
-            <img className="wireframe__lighter" src={FullSite.src} alt="" />
+            <Img className="wireframe__lighter" src={FullSite} alt="" />
           </div>
           <div className="col col-md-5">
-            <img src={Mobile.src} alt="" />
+            <Img src={Mobile} alt="" />
           </div>
         </div>
       </Chunky>

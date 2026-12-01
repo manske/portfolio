@@ -1,7 +1,10 @@
 
 
+import type { StaticImageData } from "next/image";
+import { Img } from "@/components/img";
+
 export const Hero = function Hero(props: {
-  heroImg?: string;
+  heroImg?: StaticImageData;
   children?: React.ReactNode;
 }): JSX.Element {
   return (
@@ -13,7 +16,7 @@ export const Hero = function Hero(props: {
       </div>
       {props.heroImg !== undefined && (
         <div className="container container-mw-xl hero__image">
-          <img src={props.heroImg} alt="large graphic" />
+          <Img src={props.heroImg} alt="large graphic" />
         </div>
       )}
       {props.heroImg != null && <div className="hero__back"></div>}

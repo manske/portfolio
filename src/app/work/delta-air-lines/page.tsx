@@ -14,6 +14,7 @@ import type { Metadata } from "next";
 import { Link } from "@/components/link";
 import { Video } from "@/components/video";
 import { Credits } from "@/components/credits";
+import { Img } from "@/components/img";
 
 export const metadata: Metadata = {
   title: `Delta Air Lines — ${config.TITLE_BASE}`,
@@ -22,7 +23,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <MainTemplate pageName="code__drawings">
-      <Hero heroImg={HeroImage.src}>
+      <Hero heroImg={HeroImage}>
         <p className="smalls">Project </p>
         <h1>Delta Air Lines </h1>
       </Hero>
@@ -70,10 +71,10 @@ export default function Page() {
         </div>
         <div className="row some__margin">
           <div className="col-md-7">
-            <img className="wireframe__lighter" src={MclpFullSite.src} alt="" />
+            <Img className="wireframe__lighter" src={MclpFullSite} alt="" />
           </div>
           <div className="col col-md-5">
-            <img src={MclpMobile.src} alt="" />
+            <Img src={MclpMobile} alt="" />
           </div>
         </div>
       </Chunky>
@@ -87,7 +88,7 @@ export default function Page() {
           </div>
           <div className="row some__margin">
             <div className="col col-md-12">
-              <Video name="facebook-canvas"></Video>
+              <Video name="facebook-canvas" width={1440} height={1080}></Video>
             </div>
           </div>
         </ChunkyIndent>
@@ -101,17 +102,17 @@ export default function Page() {
         </div>
         <div className="row some__margin">
           <div className="col col-md-10">
-            <Video name="sky-club-airplane-animation"></Video>
+            <Video name="sky-club-airplane-animation" width={1280} height={720}></Video>
           </div>
         </div>
         <div className="row some__margin">
           <div className="col col-md-6 offset-md-6">
-            <img src={AirportMock.src} alt="" />
+            <Img src={AirportMock} alt="" />
           </div>
         </div>
         <div className="row some__margin">
           <div className="col col-md-10 offset-lg-1">
-            <Video name="delta-facebook-carousel-animation"></Video>
+            <Video name="delta-facebook-carousel-animation" width={1396} height={652}></Video>
           </div>
         </div>
       </Chunky>

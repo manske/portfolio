@@ -30,7 +30,7 @@ export default function Page() {
       {/* Iowan Old Style for the live benchmarks.bio demos: the site's own Adobe Fonts kit. */}
       <link rel="preconnect" href="https://use.typekit.net" crossOrigin="" />
       <link rel="stylesheet" href="https://use.typekit.net/ziw2egw.css" />
-      <Hero heroImg={HeroImage.src}>
+      <Hero heroImg={HeroImage}>
         <p className="smalls">Project</p>
         <h1>benchmarks.bio</h1>
       </Hero>

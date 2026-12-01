@@ -173,7 +173,7 @@ function Band({
 export default function Page() {
   return (
     <MainTemplate pageName="latchbio__console">
-      <Hero heroImg={HeroImage.src}>
+      <Hero heroImg={HeroImage}>
         <p className="smalls">Project</p>
         <h1>LatchBio Console</h1>
       </Hero>

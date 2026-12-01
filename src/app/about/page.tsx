@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <MainTemplate pageName="about">
-      <Hero heroImg={Me.src}>
+      <Hero heroImg={Me}>
         <h1>About</h1>
         <p className="smalls">Let&apos;s break the ice </p>
       </Hero>

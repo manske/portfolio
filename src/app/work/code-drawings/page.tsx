@@ -9,6 +9,7 @@ import { MainTemplate } from "@/components/mainTemplate";
 
 import type { Metadata } from "next";
 import { Link } from "@/components/link";
+import { Img } from "@/components/img";
 
 export const metadata: Metadata = {
   title: `Code Drawings — ${config.TITLE_BASE}`,
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <MainTemplate pageName="code__drawings">
-      <Hero heroImg={HeroImage.src}>
+      <Hero heroImg={HeroImage}>
         <p className="smalls">Project </p>
         <h1>Code Drawings </h1>
       </Hero>
@@ -34,12 +35,12 @@ export default function Page() {
             </p>
           </div>
         </div>
-        <img className="some__margin" src={Organic.src} alt="" />
+        <Img className="some__margin" src={Organic} alt="" />
       </Chunky>
 
       <div className="bg__xtra__darker container_bg">
         <Chunky>
-          <img src={AllPosters.src} alt="" />
+          <Img src={AllPosters} alt="" />
         </Chunky>
       </div>
     </MainTemplate>

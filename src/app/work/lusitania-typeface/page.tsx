@@ -15,6 +15,7 @@ import { MainTemplate } from "@/components/mainTemplate";
 
 import type { Metadata } from "next";
 import { Link } from "@/components/link";
+import { Img } from "@/components/img";
 
 export const metadata: Metadata = {
   title: `Lusitania Typeface — ${config.TITLE_BASE}`,
@@ -23,7 +24,7 @@ export const metadata: Metadata = {
 export default function Page() {
   return (
     <MainTemplate pageName="lusitania__typeface">
-      <Hero heroImg={HeroImage.src}>
+      <Hero heroImg={HeroImage}>
         <p className="smalls">Project </p>
         <h1>Lusitania Typeface</h1>
       </Hero>
@@ -47,7 +48,7 @@ export default function Page() {
         <div className="small-spacer"></div>
         <div className="row">
           <div className="col col-md-8 offset-md-2">
-            <img src={Glyphs.src} alt="" />
+            <Img src={Glyphs} alt="" />
           </div>
         </div>
         <div className="small-spacer"></div>
@@ -57,7 +58,7 @@ export default function Page() {
         <Chunky>
           <div className="row">
             <div className="col col-md-6 offset-md-3">
-              <img src={InTheLand.src} alt="In the land of Gods and Monsters" />
+              <Img src={InTheLand} alt="In the land of Gods and Monsters" />
             </div>
           </div>
         </Chunky>
@@ -67,8 +68,8 @@ export default function Page() {
         <Chunky>
           <div className="row">
             <div className="col col-md-6 offset-md-3">
-              <img
-                src={WhenIStand.src}
+              <Img
+                src={WhenIStand}
                 alt="when I stand before God at the end of my life"
               />
             </div>
@@ -79,7 +80,7 @@ export default function Page() {
       <div className="bg__light__grey">
         <Chunky>
           <div className="row">
-            <img src={TwoPosters.src} alt="" />
+            <Img src={TwoPosters} alt="" />
           </div>
         </Chunky>
       </div>
@@ -87,7 +88,7 @@ export default function Page() {
       <Chunky>
         <div className="small-spacer"></div>
         <div className="row">
-          <img src={CloseUpPoster.src} alt="" />
+          <Img src={CloseUpPoster} alt="" />
         </div>
         <div className="small-spacer"></div>
         <div className="small-spacer"></div>
@@ -97,7 +98,7 @@ export default function Page() {
         <Chunky>
           <div className="row">
             <div className="col col-md-9">
-              <img src={HOD.src} alt="" />
+              <Img src={HOD} alt="" />
             </div>
           </div>
         </Chunky>
@@ -106,7 +107,7 @@ export default function Page() {
       <Chunky>
         <div className="row">
           <div className="col col-md-9 offset-md-3">
-            <img src={Sketches.src} alt="" />
+            <Img src={Sketches} alt="" />
           </div>
         </div>
       </Chunky>

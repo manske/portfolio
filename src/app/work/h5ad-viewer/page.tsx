@@ -75,7 +75,7 @@ const STORY: ViewerStep[] = [
 export default function Page() {
   return (
     <MainTemplate pageName="h5ad__viewer">
-      <Hero heroImg={HeroImage.src}>
+      <Hero heroImg={HeroImage}>
         <p className="smalls">Project</p>
         <h1>LatchBio: h5ad Widget</h1>
       </Hero>
