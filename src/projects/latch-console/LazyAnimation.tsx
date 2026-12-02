@@ -36,19 +36,24 @@ const ANIMATIONS = {
 
 export type ConsoleAnimationName = keyof typeof ANIMATIONS;
 
-/** True once the element comes within `margin` of the viewport (stays true). */
-function useNearViewport(ref: React.RefObject<HTMLElement>, margin = "600px") {
+/**
+ * True while the element is within `margin` of the viewport, false again once it scrolls away.
+ * It must turn false: each animation is a live 1280×800 console (thousands of DOM nodes, timers),
+ * and nine of them mounted at once ran phones out of memory and crashed the browser. Only the few
+ * near the viewport stay mounted; the ScaledFrame keeps its size, so the page does not shift.
+ */
+function useNearViewport(ref: React.RefObject<HTMLElement>, margin = "300px") {
   const [near, setNear] = React.useState(false);
   React.useEffect(() => {
     const el = ref.current;
-    if (el == null || near) return;
+    if (el == null) return;
     if (typeof IntersectionObserver === "undefined") return setNear(true);
-    const io = new IntersectionObserver((entries) => entries.some((e) => e.isIntersecting) && setNear(true), {
+    const io = new IntersectionObserver((entries) => setNear(entries[entries.length - 1].isIntersecting), {
       rootMargin: margin,
     });
     io.observe(el);
     return () => io.disconnect();
-  }, [ref, margin, near]);
+  }, [ref, margin]);
   return near;
 }
 
