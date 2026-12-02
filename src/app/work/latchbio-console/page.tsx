@@ -195,8 +195,9 @@ export default function Page() {
             </p>
             <p>
               I was the sole designer of the console for four years. I worked with a product
-              manager and a team of engineers. I designed most parts of the console and built most
-              of its front end. Thousands of scientists at hundreds of companies used it.
+              manager and a team of engineers. I designed most parts of the console. I also built a
+              lot of its front end together with the engineering team. Thousands of scientists at
+              hundreds of companies used it.
             </p>
           </div>
           <div className="col col-md-4 offset-md-1">
