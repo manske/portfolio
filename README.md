@@ -1,36 +1,69 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# Nathan Manske — Design Engineer
 
-## Getting Started
+Source for **[manske.design](https://manske.design)**, my portfolio. I design interfaces and build them, mostly for data-heavy scientific software.
 
-First, run the development server:
+## Selected work
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+<table>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://manske.design/work/latchbio-console"><img src="src/images/latch-console/latch-console-card.webp" alt="LatchBio Console"></a>
+      <br><b><a href="https://manske.design/work/latchbio-console">LatchBio Console</a></b>
+      <br><sub>Product Design, Front End</sub>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://manske.design/work/h5ad-viewer"><img src="src/images/h5ad-viewer/h5ad-viewer-card.webp" alt="LatchBio h5ad Widget"></a>
+      <br><b><a href="https://manske.design/work/h5ad-viewer">LatchBio: h5ad Widget</a></b>
+      <br><sub>Design Engineering, Data Viz</sub>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://manske.design/work/recompressor"><img src="src/images/recompressor/recompressor-design-card.jpg" alt="Recompressor"></a>
+      <br><b><a href="https://manske.design/work/recompressor">Recompressor</a></b>
+      <br><sub>Design, UI, Development</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="33%" valign="top">
+      <a href="https://manske.design/work/delta-air-lines"><img src="src/images/delta/delta-card.jpg" alt="Delta Air Lines"></a>
+      <br><b><a href="https://manske.design/work/delta-air-lines">Delta Air Lines</a></b>
+      <br><sub>Animation, Web Design, UI</sub>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://manske.design/work/lusitania-typeface"><img src="src/images/lusitania-typeface/lusitania-card.jpg" alt="Lusitania Typeface"></a>
+      <br><b><a href="https://manske.design/work/lusitania-typeface">Lusitania Typeface</a></b>
+      <br><sub>Typeface Development</sub>
+    </td>
+    <td width="33%" valign="top">
+      <a href="https://manske.design/work/code-drawings"><img src="src/images/code-drawings/code-drawing-card.jpg" alt="Code Drawings"></a>
+      <br><b><a href="https://manske.design/work/code-drawings">Code Drawings</a></b>
+      <br><sub>Poster Series</sub>
+    </td>
+  </tr>
+</table>
+
+## How it's built
+
+- **[Next.js 14](https://nextjs.org/)** (App Router) with TypeScript and CSS Modules
+- **[Framer Motion](https://motion.dev/)** for the case-study animations
+- **[igv.js](https://github.com/igvteam/igv.js)** and a custom WebGL/canvas renderer for the live genomics and single-cell demos
+- Live, interactive mockups instead of screenshots wherever possible: the console and h5ad case studies run real UI on bundled public data
+
+```
+src/
+  app/          routes: home, about, and one folder per case study under work/
+  components/   shared layout, cards, nav, media
+  projects/     the interactive pieces embedded in each case study
+  images/       card art and case-study media
+scripts/        data prep and visual-regression checks for the console mockups
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Running locally
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+pnpm install
+pnpm dev        # http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/basic-features/font-optimization) to automatically optimize and load Inter, a custom Google Font.
+---
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+© Nathan Manske. The code is here to read; the writing, images and typefaces are not licensed for reuse.
